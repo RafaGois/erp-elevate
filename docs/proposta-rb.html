@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proposta — Plano de Ação R&B · Rafael Gois</title>
+  <meta name="description" content="Proposta de prestação de serviço para o controle de fabricação da R&B: rastreabilidade das ordens, controle da terceirização e responsabilização por prazo." />
+
+  <!-- Fontes (mesma estratégia do design system Elevate) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Geist:wght@300;400;500;600;700&family=Press+Start+2P&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind (mesma versão do design system) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ["selector", '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"DotGothic16"', "monospace"],
+            body: ['"Geist"', "Inter", "sans-serif"],
+            pixel: ['"Press Start 2P"', "cursive"],
+          },
+          colors: {
+            accent: "#DFFF00",
+            ink: "var(--bg)",
+            alt: "var(--alt)",
+            surface: "var(--surface)",
+            fg: "var(--fg)",
+            muted: "var(--muted)",
+          },
+          borderColor: { line: "var(--line)" },
+        },
+      },
+    };
+  </script>
+
+  <!-- Iconify -->
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+  <!-- GSAP + ScrollTrigger (reveal discreto) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ─── Tokens de tema (claro / escuro) — do design system Elevate ─── */
+    :root,
+    [data-theme="light"] {
+      --bg: #ffffff; --alt: #f4f4f5; --surface: #ffffff; --surface-2: #fafafa;
+      --fg: #09090b; --muted: #71717a;
+      --line: rgba(0,0,0,0.10); --line-strong: rgba(0,0,0,0.18);
+      --grid: rgba(0,0,0,0.045); --scan: rgba(0,0,0,0.05);
+      --glass: rgba(255,255,255,0.6);
+    }
+    [data-theme="dark"] {
+      --bg: #050505; --alt: #0a0a0a; --surface: #1c1917; --surface-2: #292524;
+      --fg: #f2f0eb; --muted: #a8a29e;
+      --line: rgba(242,240,235,0.12); --line-strong: rgba(242,240,235,0.25);
+      --grid: rgba(242,240,235,0.06); --scan: rgba(223,255,0,0.05);
+      --glass: rgba(28,25,23,0.5);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--fg);
+      font-family: "Geist", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      transition: background-color .5s ease, color .5s ease;
+    }
+    ::selection { background: #dfff00; color: #000; }
+    .font-display { font-family: "DotGothic16", "Geist", monospace; }
+    .font-pixel { font-family: "Press Start 2P", "Geist", cursive; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* Overlays globais */
+    .scanlines-global {
+      position: fixed; inset: 0; pointer-events: none; z-index: 80; opacity: .5;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, var(--scan) 2px, var(--scan) 3px);
+      mix-blend-mode: screen;
+    }
+    [data-theme="light"] .scanlines-global { mix-blend-mode: multiply; opacity: .6; }
+    .grid-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 3.5rem 3.5rem;
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, #000 30%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, #000 30%, transparent 100%);
+    }
+    .glow-blob { position: absolute; border-radius: 9999px; filter: blur(80px); pointer-events: none; }
+    .glow-lime { background: radial-gradient(circle, rgba(223,255,0,.28) 0%, rgba(223,255,0,.06) 45%, transparent 70%); }
+    .glow-emerald { background: radial-gradient(circle, rgba(34,197,94,.22) 0%, rgba(34,197,94,.05) 45%, transparent 70%); }
+
+    /* Eyebrow / kicker */
+    .kicker { font-size: .7rem; font-weight: 500; letter-spacing: .18rem; text-transform: uppercase; color: var(--muted); }
+    .kicker-accent { color: #84a700; }
+    [data-theme="dark"] .kicker-accent { color: #dfff00; }
+    .hl-accent { color: #5f7a00; }
+    [data-theme="dark"] .hl-accent { color: #dfff00; }
+
+    /* Badges */
+    .badge-pill {
+      display: inline-flex; align-items: center; gap: .4rem; font-size: .7rem; font-weight: 500;
+      letter-spacing: .16rem; text-transform: uppercase; padding: .35rem .8rem; border-radius: 9999px;
+      border: 1px solid var(--line-strong); color: var(--muted);
+    }
+    .badge-pixel {
+      display: inline-flex; align-items: center; gap: .35rem; font-family: "Press Start 2P", cursive;
+      font-size: 7px; letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px;
+      color: #000; background: #dfff00; border: 3px solid #000; border-radius: 0; box-shadow: 4px 4px 0 #000;
+    }
+
+    /* Botões */
+    .pixel-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      font-family: ui-monospace, monospace; font-size: .6875rem; font-weight: 500; line-height: 1.35;
+      padding: 10px 16px; color: #000; background: #dfff00; border: 2px solid #171717; border-radius: 0;
+      text-transform: uppercase; letter-spacing: .08em; cursor: pointer; box-shadow: 4px 4px 0 #0f172a;
+      transition: transform .1s ease-out, box-shadow .1s ease-out, background .12s;
+    }
+    .pixel-btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #0f172a; }
+    .pixel-btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 #0f172a; }
+    .btn-line {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      font-family: ui-monospace, monospace; font-size: .6875rem; font-weight: 500; line-height: 1.35;
+      letter-spacing: .12em; text-transform: uppercase; padding: 10px 18px; color: var(--fg);
+      background: transparent; border: 2px solid var(--line-strong); border-radius: 0; cursor: pointer;
+      transition: transform .12s ease-out, box-shadow .12s ease-out, border-color .12s, color .12s;
+    }
+    .btn-line:hover { border-color: #dfff00; color: #84a700; transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #dfff00; }
+    [data-theme="dark"] .btn-line:hover { color: #dfff00; }
+
+    /* Card window (retro-window) */
+    .card-window {
+      --cw-border: #171717; --cw-shadow: #0f172a;
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+      border-radius: .125rem; border: 2px solid var(--cw-border); background: var(--surface);
+      box-shadow: 6px 6px 0 var(--cw-shadow);
+    }
+    [data-theme="dark"] .card-window { --cw-border: #f2f0eb; --cw-shadow: var(--line-strong); }
+    .card-chrome {
+      display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+      padding: .4rem .6rem; background: #dfff00; color: #000;
+    }
+    [data-theme="dark"] .card-chrome { border-bottom: 2px solid #f2f0eb; }
+    .card-chrome-label { font-family: "Press Start 2P", cursive; font-size: 9px; letter-spacing: .06em; }
+    .card-chrome-dots { display: flex; gap: .2rem; }
+    .card-chrome-dots span { width: 10px; height: 10px; border-radius: 2px; border: 1px solid rgba(0,0,0,.35); background: rgba(255,255,255,.9); }
+    .card-chrome-dots span:last-child { background: #f87171; }
+    .card-panel { padding: 1.2rem 1.25rem 1.35rem; background: var(--surface); }
+
+    /* Card glass */
+    .card-glass {
+      border-radius: 1rem; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(16px);
+      transition: transform .35s cubic-bezier(.2,.6,.2,1), border-color .35s, box-shadow .35s;
+    }
+    .card-glass:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: 0 20px 48px -24px rgba(223,255,0,.35); }
+
+    /* Terminal (janela de sistema) */
+    .terminal {
+      border: 2px solid var(--fg); border-radius: .125rem; background: var(--surface);
+      box-shadow: 6px 6px 0 var(--line-strong); font-family: ui-monospace, monospace; overflow: hidden;
+    }
+    .terminal-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+      padding: .55rem .9rem; border-bottom: 2px solid var(--fg); background: var(--surface-2);
+    }
+    .terminal-dots { display: flex; gap: .4rem; }
+    .terminal-dots span { width: 11px; height: 11px; border-radius: 9999px; border: 1px solid var(--line-strong); }
+    .terminal-row { display: grid; gap: .25rem; padding: .8rem .9rem; border-top: 1px solid var(--line); }
+    .terminal-row:first-child { border-top: 0; }
+
+    /* Pipeline horizontal */
+    .pipe-node {
+      width: 54px; height: 54px; display: grid; place-items: center; background: var(--surface);
+      border: 2px solid var(--line-strong); color: var(--muted);
+      transition: transform .2s ease-out, box-shadow .2s ease-out, border-color .2s, color .2s;
+    }
+    .pipe-step:hover .pipe-node { border-color: #dfff00; color: var(--fg); box-shadow: 4px 4px 0 #dfff00; transform: translate(-1px,-1px); }
+
+    /* Roadmap vertical */
+    .road-rail { position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, #dfff00 0%, var(--line-strong) 55%, transparent 100%); }
+    .road-node { position: absolute; left: -2rem; top: 4px; width: 16px; height: 16px; border: 3px solid var(--fg); background: var(--surface); margin-left: 1px; }
+    .road-node.is-active { background: #dfff00; animation: ring-pulse 1.8s ease-out infinite; }
+    .road-node.is-scheduled { background: var(--surface); border-color: #b45309; }
+    [data-theme="dark"] .road-node.is-scheduled { border-color: #fbbf24; }
+    .road-node.is-planned { background: var(--surface); border-color: var(--line-strong); }
+    @keyframes ring-pulse { 0% { box-shadow: 0 0 0 0 rgba(223,255,0,.55); } 100% { box-shadow: 0 0 0 12px rgba(223,255,0,0); } }
+
+    /* Status tag */
+    .status-tag {
+      display: inline-flex; align-items: center; font-family: ui-monospace, monospace; font-size: 9px;
+      letter-spacing: .16em; text-transform: uppercase; padding: 3px 8px; border: 2px solid currentColor; border-radius: 0; line-height: 1.2;
+    }
+    .status-tag.is-active { color: #84a700; }
+    [data-theme="dark"] .status-tag.is-active { color: #dfff00; }
+    .status-tag.is-scheduled { color: #b45309; }
+    [data-theme="dark"] .status-tag.is-scheduled { color: #fbbf24; }
+    .status-tag.is-planned { color: var(--muted); }
+
+    /* Tabela Antes → Depois / escopo */
+    .doc-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 2px solid var(--line-strong); border-radius: .125rem; overflow: hidden; }
+    .doc-table th, .doc-table td { padding: .9rem 1.05rem; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+    .doc-table thead th { background: var(--alt); font-family: ui-monospace, monospace; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-top: 0; }
+    .doc-table tbody td { font-size: .95rem; }
+    .cell-now { color: var(--muted); }
+    .cell-after { font-weight: 500; }
+    .cell-after .mk { color: #84a700; }
+    [data-theme="dark"] .cell-after .mk { color: #dfff00; }
+
+    /* Marca de destaque em texto */
+    mark.spot { background: transparent; color: #5f7a00; font-weight: 600; }
+    [data-theme="dark"] mark.spot { color: #dfff00; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(24px); filter: blur(5px); }
+    .reveal.is-in { opacity: 1; transform: none; filter: blur(0); }
+
+    /* Chip de valor / placeholder */
+    .tbd { display: inline-flex; align-items: center; gap: .3rem; font-family: ui-monospace, monospace; font-size: .72rem; letter-spacing: .06em; padding: 2px 8px; border: 1px dashed var(--line-strong); color: var(--muted); border-radius: .125rem; text-transform: uppercase; }
+
+    section { scroll-margin-top: 90px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .road-node.is-active { animation: none !important; }
+      .reveal { opacity: 1; transform: none; filter: none; }
+    }
+
+    /* ─────────────────────────── IMPRESSÃO / PDF ─────────────────────────── */
+    @media print {
+      html, body { background: #fff !important; color: #111 !important; }
+      .scanlines-global, .grid-overlay, .glow-blob, #themeToggle, .no-print { display: none !important; }
+      header.site-nav { position: static !important; }
+      section { padding-top: 1.2rem !important; padding-bottom: 1.2rem !important; page-break-inside: avoid; }
+      .avoid-break, .card-window, .card-glass, .terminal, .doc-table, .phase-card { page-break-inside: avoid; }
+      .page-break { page-break-before: always; }
+      .card-window, .card-glass, .terminal, .doc-table, .pipe-node, .count-box { box-shadow: none !important; }
+      a { color: inherit !important; text-decoration: none !important; }
+      .kicker-accent, .hl-accent, mark.spot, .cell-after .mk, .status-tag.is-active { color: #5f7a00 !important; }
+      .card-chrome { background: #dfff00 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .badge-pixel, .pixel-btn { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+
+<body class="font-body antialiased">
+  <div class="scanlines-global" aria-hidden="true"></div>
+
+  <!-- ───────────────────────── NAV ───────────────────────── -->
+  <header class="site-nav fixed inset-x-0 top-4 z-[70] px-4 no-print">
+    <nav class="mx-auto flex max-w-4xl items-center justify-between gap-4 rounded-full border px-4 py-2.5 backdrop-blur-2xl"
+         style="background: var(--glass); border-color: var(--line-strong);">
+      <a href="#capa" class="flex items-center gap-2">
+        <span class="grid h-7 w-7 place-items-center bg-accent text-black" style="box-shadow: 3px 3px 0 #000;">
+          <iconify-icon icon="solar:bolt-bold" width="16"></iconify-icon>
+        </span>
+        <span class="font-display text-lg tracking-tight">ELEVATE</span>
+      </a>
+      <div class="hidden items-center gap-6 md:flex">
+        <a href="#problema" class="text-xs uppercase tracking-[0.18rem] text-muted transition hover:text-fg">Problema</a>
+        <a href="#como" class="text-xs uppercase tracking-[0.18rem] text-muted transition hover:text-fg">Como funciona</a>
+        <a href="#fases" class="text-xs uppercase tracking-[0.18rem] text-muted transition hover:text-fg">Fases</a>
+        <a href="#investimento" class="text-xs uppercase tracking-[0.18rem] text-muted transition hover:text-fg">Investimento</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" aria-label="Alternar tema"
+                class="grid h-9 w-9 place-items-center rounded-full border transition hover:border-accent"
+                style="border-color: var(--line-strong);">
+          <iconify-icon id="themeIcon" icon="solar:moon-bold" width="17"></iconify-icon>
+        </button>
+        <a href="#proximos" class="pixel-btn is-sm hidden sm:inline-flex">Começar</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ───────────────────────── 1. CAPA ───────────────────────── -->
+  <section id="capa" class="relative flex min-h-[100svh] items-center overflow-hidden px-6 pt-28 pb-20">
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, transparent 0%, var(--bg) 100%);"></div>
+    <div class="grid-overlay"></div>
+    <div data-blob class="glow-blob glow-lime left-[6%] top-1/4 h-[min(50vw,420px)] w-[min(50vw,420px)]"></div>
+    <div data-blob class="glow-blob glow-emerald bottom-[10%] right-[4%] h-[min(44vw,360px)] w-[min(44vw,360px)]"></div>
+
+    <div class="relative z-10 mx-auto w-full max-w-4xl">
+      <div class="mb-7 flex flex-wrap items-center gap-3">
+        <span class="badge-pill"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span> Proposta de prestação de serviço</span>
+        <span class="badge-pixel">Projeto piloto</span>
+      </div>
+
+      <p class="kicker kicker-accent">// Plano de ação — controle de fabricação</p>
+      <h1 class="font-display mt-4 text-[clamp(2.3rem,7.5vw,4.6rem)] font-normal leading-[0.95] tracking-tight">
+        Saber, a qualquer momento,<br /><span class="hl-accent">onde está</span> cada peça
+        e <span class="hl-accent">de quem é</span> a responsabilidade.
+      </h1>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
+        Um sistema sob medida para a R&B enxergar toda a fabricação — do projeto ao produto montado —
+        com controle real do que sai e volta da terceirização e prazo com responsável em cada etapa.
+      </p>
+
+      <div class="mt-9 flex flex-wrap gap-4">
+        <a href="#proximos" class="pixel-btn"><iconify-icon icon="solar:rocket-2-bold" width="14"></iconify-icon> Começar pela Descoberta</a>
+        <a href="#problema" class="btn-line">Ler a proposta <iconify-icon icon="solar:arrow-down-linear" width="15"></iconify-icon></a>
+      </div>
+
+      <!-- ficha da capa -->
+      <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="card-glass p-4">
+          <p class="kicker">Cliente</p>
+          <p class="mt-1 font-display text-2xl">R&B</p>
+          <p class="mt-1 text-sm text-muted">Fabricação de selecionadores de frutas</p>
+        </div>
+        <div class="card-glass p-4">
+          <p class="kicker">Proponente</p>
+          <p class="mt-1 font-display text-2xl">Rafael Gois</p>
+          <p class="mt-1 text-sm text-muted">Engenharia de software para a indústria</p>
+        </div>
+        <div class="card-glass p-4">
+          <p class="kicker">Responsável (cliente)</p>
+          <p class="mt-1 text-lg font-medium">A definir</p>
+          <p class="mt-1 text-sm text-muted"><span class="tbd">[A DEFINIR]</span></p>
+        </div>
+        <div class="card-glass p-4">
+          <p class="kicker">Data</p>
+          <p class="mt-1 font-display text-2xl">02/07/2026</p>
+          <p class="mt-1 text-sm text-muted">Validade a combinar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 2. O PROBLEMA ───────────────────────── -->
+  <section id="problema" class="relative overflow-hidden px-6 py-24 md:py-28" style="background: var(--alt);">
+    <div data-blob class="glow-blob glow-lime -left-20 top-10 h-[300px] w-[300px] opacity-60"></div>
+    <div class="relative mx-auto max-w-3xl">
+      <header class="reveal mb-8">
+        <p class="kicker kicker-accent">// 01 — O ponto de partida</p>
+        <h2 class="font-display mt-3 text-4xl leading-tight tracking-tight md:text-5xl">O problema, na prática</h2>
+      </header>
+      <div class="reveal space-y-5 text-lg leading-relaxed">
+        <p>
+          Hoje a R&B <mark class="spot">não tem processo definido para cobrar</mark>. O projeto de cada máquina nasce no
+          aplicativo de engenharia, imprime-se apenas os conjuntos maiores, e a partir daí os montadores se guiam
+          por conta própria. Quando algo atrasa, não há como saber onde travou nem de quem era a tarefa.
+        </p>
+        <p>
+          A maior parte da produção — corte, usinagem e outros processos — é <mark class="spot">terceirizada</mark>. Mas não existe
+          registro do que saiu, para quem foi, quando deveria voltar e há quanto tempo está parado lá fora. O item
+          simplesmente “sai da vista”.
+        </p>
+        <p>
+          O resultado é falta de <mark class="spot">visibilidade e de responsabilização</mark>: não dá para dizer com segurança quanto
+          falta para uma máquina ficar pronta, nem apontar objetivamente quem está no prazo e quem não está.
+        </p>
+      </div>
+
+      <div class="reveal mt-10 grid gap-3 sm:grid-cols-3">
+        <div class="card-window">
+          <div class="card-chrome"><span class="card-chrome-label">SEM PROCESSO</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
+          <div class="card-panel">
+            <iconify-icon icon="solar:user-cross-linear" width="22" class="hl-accent"></iconify-icon>
+            <p class="mt-2 text-sm text-muted">Não há a quem cobrar, porque a tarefa não tem dono nem prazo.</p>
+          </div>
+        </div>
+        <div class="card-window">
+          <div class="card-chrome"><span class="card-chrome-label">TERCEIRO</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
+          <div class="card-panel">
+            <iconify-icon icon="solar:import-linear" width="22" class="hl-accent"></iconify-icon>
+            <p class="mt-2 text-sm text-muted">O que foi para o terceiro some do controle — sem saída, retorno nem tempo fora.</p>
+          </div>
+        </div>
+        <div class="card-window">
+          <div class="card-chrome"><span class="card-chrome-label">SEM VISÃO</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
+          <div class="card-panel">
+            <iconify-icon icon="solar:eye-closed-linear" width="22" class="hl-accent"></iconify-icon>
+            <p class="mt-2 text-sm text-muted">Ninguém sabe, sem perguntar, o quanto falta para a máquina ficar pronta.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 3. A SOLUÇÃO EM UMA FRASE ───────────────────────── -->
+  <section id="solucao" class="relative overflow-hidden px-6 py-24 md:py-28">
+    <div data-blob class="glow-blob glow-emerald right-0 top-16 h-[320px] w-[320px] opacity-50"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <p class="reveal kicker kicker-accent">// 02 — A solução em uma frase</p>
+      <p class="reveal mt-6 font-display text-2xl leading-snug tracking-tight md:text-4xl md:leading-[1.25]">
+        Um sistema que <span class="hl-accent">importa a estrutura</span> das suas máquinas, transforma tudo em
+        <span class="hl-accent">ordens de fabricação com responsável e prazo</span>, controla o que vai e volta da
+        terceirização e mostra, num painel único, <span class="hl-accent">o status real</span> de cada projeto.
+      </p>
+      <p class="reveal mx-auto mt-6 max-w-xl text-sm text-muted">
+        “Ordem de fabricação” (OF) é simplesmente a ordem de que uma peça ou conjunto precisa ser feito —
+        cada uma ligada ao conjunto e à máquina a que pertence.
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 4. ANTES → DEPOIS ───────────────────────── -->
+  <section id="antes-depois" class="relative overflow-hidden px-6 py-24 md:py-28" style="background: var(--alt);">
+    <div class="relative mx-auto max-w-4xl">
+      <header class="reveal mb-10 max-w-2xl">
+        <p class="kicker kicker-accent">// 03 — O que muda</p>
+        <h2 class="font-display mt-3 text-4xl leading-tight tracking-tight md:text-5xl">Como é hoje → como fica</h2>
+        <p class="mt-4 text-muted">Sem jargão. O que muda no dia a dia de quem toca a fábrica.</p>
+      </header>
+
+      <div class="reveal avoid-break overflow-x-auto">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th style="width:42%">Como é hoje</th>
+              <th style="width:58%">Como fica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-now">A máquina é projetada, mas nada é cadastrado — imprime-se só o conjunto maior.</td>
+              <td class="cell-after">A estrutura é <span class="mk">importada</span> do seu aplicativo de engenharia e vira a lista completa do que precisa ser feito.</td>
+            </tr>
+            <tr>
+              <td class="cell-now">A tarefa não tem dono nem prazo; cobrar vira discussão de “quem disse o quê”.</td>
+              <td class="cell-after">Cada ordem tem <span class="mk">um responsável e um prazo</span> — e o painel mostra sozinho quem está no prazo.</td>
+            </tr>
+            <tr>
+              <td class="cell-now">O que foi para o terceiro some do controle.</td>
+              <td class="cell-after">Você vê <span class="mk">o que está em cada terceiro e há quanto tempo</span> — saída, retorno e tempo fora.</td>
+            </tr>
+            <tr>
+              <td class="cell-now">Saber o andamento exige caminhar pela fábrica e perguntar.</td>
+              <td class="cell-after">Um <span class="mk">painel único</span> mostra o status de cada projeto: no prazo, atrasado ou parado.</td>
+            </tr>
+            <tr>
+              <td class="cell-now">O montador registra o trabalho no papel — ou não registra.</td>
+              <td class="cell-after">Apontamento em <span class="mk">segundos</span>: leu o código na ordem impressa, tocou “iniciei / terminei”.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 5. COMO FUNCIONA ───────────────────────── -->
+  <section id="como" class="relative overflow-hidden px-6 py-24 md:py-28">
+    <div data-blob class="glow-blob glow-lime left-[8%] bottom-10 h-[300px] w-[300px] opacity-50"></div>
+    <div class="relative mx-auto max-w-4xl">
+      <header class="reveal mb-12 max-w-2xl">
+        <p class="kicker kicker-accent">// 04 — O fluxo</p>
+        <h2 class="font-display mt-3 text-4xl leading-tight tracking-tight md:text-5xl">Como funciona, passo a passo</h2>
+        <p class="mt-4 text-muted">Do projeto da máquina ao painel de status — o caminho que cada ordem percorre no sistema.</p>
+      </header>
+
+      <!-- pipeline -->
+      <div class="reveal avoid-break grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-6">
+        <div class="pipe-step flex flex-col items-center gap-3 text-center">
+          <span class="pipe-node"><iconify-icon icon="solar:import-bold" width="24"></iconify-icon></span>
+          <div><p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">01</p><p class="mt-1 text-sm font-medium">Importar estrutura</p><p class="mt-1 text-xs text-muted">Do app de engenharia direto para o sistema.</p></div>
+        </div>
+        <div class="pipe-step flex flex-col items-center gap-3 text-center">
+          <span class="pipe-node"><iconify-icon icon="solar:list-check-bold" width="24"></iconify-icon></span>
+          <div><p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">02</p><p class="mt-1 text-sm font-medium">Gerar as OFs</p><p class="mt-1 text-xs text-muted">Cada ordem com responsável e prazo.</p></div>
+        </div>
+        <div class="pipe-step flex flex-col items-center gap-3 text-center">
+          <span class="pipe-node"><iconify-icon icon="solar:printer-bold" width="24"></iconify-icon></span>
+          <div><p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">03</p><p class="mt-1 text-sm font-medium">Imprimir e distribuir</p><p class="mt-1 text-xs text-muted">Um responsável imprime e espalha na fábrica.</p></div>
+        </div>
+        <div class="pipe-step flex flex-col items-center gap-3 text-center">
+          <span class="pipe-node"><iconify-icon icon="solar:qr-code-bold" width="24"></iconify-icon></span>
+          <div><p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">04</p><p class="mt-1 text-sm font-medium">Apontar o andamento</p><p class="mt-1 text-xs text-muted">Leu o código, tocou “iniciei / terminei”.</p></div>
+        </div>
+        <div class="pipe-step flex flex-col items-center gap-3 text-center">
+          <span class="pipe-node"><iconify-icon icon="solar:transfer-horizontal-bold" width="24"></iconify-icon></span>
+          <div><p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">05</p><p class="mt-1 text-sm font-medium">Controlar terceiros</p><p class="mt-1 text-xs text-muted">Saiu, voltou e tempo fora de cada item.</p></div>
+        </div>
+        <div class="pipe-step flex flex-col items-center gap-3 text-center">
+          <span class="pipe-node"><iconify-icon icon="solar:chart-2-bold" width="24"></iconify-icon></span>
+          <div><p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">06</p><p class="mt-1 text-sm font-medium">Painel de status</p><p class="mt-1 text-xs text-muted">No prazo, atrasado ou parado — de relance.</p></div>
+        </div>
+      </div>
+
+      <!-- destaque: responsabilização + adoção -->
+      <div class="reveal mt-14 grid gap-4 md:grid-cols-2">
+        <div class="card-window">
+          <div class="card-chrome"><span class="card-chrome-label">ACCOUNTABILITY.SYS</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
+          <div class="card-panel">
+            <h3 class="font-display text-2xl tracking-tight">De rastrear para cobrar</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              A diferença entre “saber onde está” e “ter um processo” é o <mark class="spot">responsável e o prazo</mark> em toda ordem.
+              É isso que dá a você um critério objetivo para cobrar — o painel mostra a bola de quem é, sem depender de memória.
+            </p>
+          </div>
+        </div>
+        <div class="card-window">
+          <div class="card-chrome"><span class="card-chrome-label">ADOCAO.SYS</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
+          <div class="card-panel">
+            <h3 class="font-display text-2xl tracking-tight">Feito para o chão de fábrica</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              O apontamento é por <mark class="spot">código de barras/QR na ordem impressa</mark> + toque no tablet. Atrito quase zero,
+              para que o time use de verdade — e o dado não dependa de ninguém “lembrar de anotar”.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="reveal mx-auto mt-8 max-w-2xl text-center text-sm text-muted">
+        <iconify-icon icon="solar:info-circle-linear" width="15" class="align-[-2px] hl-accent"></iconify-icon>
+        Software é ~40% da entrega. Os outros ~60% são <mark class="spot">desenhar o processo mínimo</mark> junto com você e
+        acompanhar a adoção — isso faz parte do serviço, não “acontece sozinho”.
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 6. FASES ───────────────────────── -->
+  <section id="fases" class="page-break relative overflow-hidden px-6 py-24 md:py-28" style="background: var(--alt);">
+    <div class="relative mx-auto max-w-4xl">
+      <header class="reveal mb-14 max-w-2xl">
+        <p class="kicker kicker-accent">// 05 — O caminho</p>
+        <h2 class="font-display mt-3 text-4xl leading-tight tracking-tight md:text-5xl">As fases do projeto</h2>
+        <p class="mt-4 text-muted">Começamos pequeno e seguro, validando o maior risco antes de fechar o resto.</p>
+      </header>
+
+      <div class="relative pl-10">
+        <div class="road-rail"></div>
+
+        <!-- Fase 0 -->
+        <article class="phase-card avoid-break relative mb-10">
+          <span class="road-node is-active"></span>
+          <div class="reveal">
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="font-display text-3xl tracking-tight">Fase 0 — Descoberta</h3>
+              <span class="status-tag is-active">Curta · Paga · Primeiro passo</span>
+            </div>
+            <p class="mt-3 max-w-2xl text-muted">
+              Antes de qualquer preço fechado do projeto completo, validamos o ponto mais crítico:
+              <mark class="spot">conseguir extrair a estrutura</mark> de um projeto real do seu aplicativo de engenharia.
+              Em paralelo, desenhamos com você o processo mínimo de fabricação.
+            </p>
+            <div class="mt-5 grid gap-4 md:grid-cols-2">
+              <div class="card-glass p-5">
+                <p class="kicker">Entregáveis</p>
+                <ul class="mt-3 space-y-2 text-sm">
+                  <li class="flex gap-2"><iconify-icon icon="solar:check-circle-bold" width="17" class="mt-[2px] hl-accent"></iconify-icon> Teste de importação com um projeto real seu</li>
+                  <li class="flex gap-2"><iconify-icon icon="solar:check-circle-bold" width="17" class="mt-[2px] hl-accent"></iconify-icon> Desenho do processo mínimo (papéis, prazos, fluxo)</li>
+                  <li class="flex gap-2"><iconify-icon icon="solar:check-circle-bold" width="17" class="mt-[2px] hl-accent"></iconify-icon> Escopo e cronograma fechados da Fase 1, com precisão</li>
+                </ul>
+              </div>
+              <div class="card-glass p-5">
+                <p class="kicker">Por que existe</p>
+                <p class="mt-3 text-sm leading-relaxed text-muted">
+                  A integração com o CAD é o maior risco técnico. A Descoberta <mark class="spot">protege você de retrabalho</mark>:
+                  só fechamos o preço do projeto completo depois de provar, no seu material, que a base funciona.
+                </p>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-muted">Prazo estimado: <span class="tbd">[A DEFINIR]</span></p>
+          </div>
+        </article>
+
+        <!-- Fase 1 -->
+        <article class="phase-card avoid-break relative mb-10">
+          <span class="road-node is-scheduled"></span>
+          <div class="reveal">
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="font-display text-3xl tracking-tight">Fase 1 — MVP</h3>
+              <span class="status-tag is-scheduled">O sistema em produção</span>
+            </div>
+            <p class="mt-3 max-w-2xl text-muted">
+              A primeira versão que a fábrica usa no dia a dia. O foco é o <mark class="spot">controle da terceirização</mark> —
+              a porta de entrada de maior ganho e menor atrito — somado ao apontamento e ao painel de status.
+            </p>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              <div class="terminal">
+                <div class="terminal-bar"><span class="text-xs uppercase tracking-widest text-muted">escopo.fase1</span><span class="terminal-dots"><span></span><span></span><span></span></span></div>
+                <div class="terminal-row"><span class="text-sm"><span class="hl-accent">›</span> Importar / cadastrar a estrutura da máquina</span></div>
+                <div class="terminal-row"><span class="text-sm"><span class="hl-accent">›</span> OFs com responsável e prazo</span></div>
+                <div class="terminal-row"><span class="text-sm"><span class="hl-accent">›</span> Impressão e distribuição das ordens</span></div>
+              </div>
+              <div class="terminal">
+                <div class="terminal-bar"><span class="text-xs uppercase tracking-widest text-muted">escopo.fase1</span><span class="terminal-dots"><span></span><span></span><span></span></span></div>
+                <div class="terminal-row"><span class="text-sm"><span class="hl-accent">›</span> Apontamento: não iniciado / em andamento / concluído</span></div>
+                <div class="terminal-row"><span class="text-sm"><span class="hl-accent">›</span> Terceirização: saiu / voltou / tempo fora</span></div>
+                <div class="terminal-row"><span class="text-sm"><span class="hl-accent">›</span> Painel com status e atraso por projeto</span></div>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-muted">Prazo estimado: <span class="tbd">[A DEFINIR]</span></p>
+          </div>
+        </article>
+
+        <!-- Fase 2 -->
+        <article class="phase-card avoid-break relative">
+          <span class="road-node is-planned"></span>
+          <div class="reveal">
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="font-display text-3xl tracking-tight">Fase 2 — Evolução</h3>
+              <span class="status-tag is-planned">Futuro · Não entra agora</span>
+            </div>
+            <p class="mt-3 max-w-2xl text-muted">
+              Depois que o básico estiver rodando e gerando dado confiável, evoluímos o sistema conforme a sua prioridade.
+              Nada aqui é promessa da v1 — é o caminho de crescimento.
+            </p>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div class="card-glass p-4"><iconify-icon icon="solar:bell-bold" width="20" class="hl-accent"></iconify-icon><p class="mt-2 text-sm font-medium">Não conformidades</p><p class="mt-1 text-xs text-muted">Registro e notificação interna.</p></div>
+              <div class="card-glass p-4"><iconify-icon icon="solar:graph-up-bold" width="20" class="hl-accent"></iconify-icon><p class="mt-2 text-sm font-medium">Expectativa × realidade</p><p class="mt-1 text-xs text-muted">Comparativo de tempo por setor.</p></div>
+              <div class="card-glass p-4"><iconify-icon icon="solar:box-bold" width="20" class="hl-accent"></iconify-icon><p class="mt-2 text-sm font-medium">Estoque detalhado</p><p class="mt-1 text-xs text-muted">Quando virar prioridade.</p></div>
+              <div class="card-glass p-4"><iconify-icon icon="solar:map-point-bold" width="20" class="hl-accent"></iconify-icon><p class="mt-2 text-sm font-medium">Localização por boxes</p><p class="mt-1 text-xs text-muted">Onde está cada coisa na fábrica.</p></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 7. FORA DE ESCOPO V1 ───────────────────────── -->
+  <section id="fora-escopo" class="relative overflow-hidden px-6 py-24 md:py-28">
+    <div class="relative mx-auto max-w-3xl">
+      <header class="reveal mb-8 max-w-2xl">
+        <p class="kicker kicker-accent">// 06 — Combinado é combinado</p>
+        <h2 class="font-display mt-3 text-4xl leading-tight tracking-tight md:text-5xl">O que <span class="hl-accent">não</span> entra na v1</h2>
+        <p class="mt-4 text-muted">Deixado claro de propósito, para protegermos o prazo e o foco da primeira versão.</p>
+      </header>
+      <div class="reveal avoid-break grid gap-3 sm:grid-cols-3">
+        <div class="card-window">
+          <div class="card-chrome"><span class="card-chrome-label">FORA DA V1</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
+          <div class="card-panel"><iconify-icon icon="solar:box-minimalistic-linear" width="22" class="text-muted"></iconify-icon><p class="mt-2 text-sm font-medium">Estoque detalhado</p><p class="mt-1 text-xs text-muted">Você mesmo disse: hoje não é dor. Fica para a Fase 2.</p></div>
+        </div>
+        <div class="card-window">
+          <div class="card-chrome"><span class="card-chrome-label">FORA DA V1</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
+          <div class="card-panel"><iconify-icon icon="solar:map-point-remove-linear" width="22" class="text-muted"></iconify-icon><p class="mt-2 text-sm font-medium">Boxes de localização</p><p class="mt-1 text-xs text-muted">Onde cada peça está fisicamente — evolução futura.</p></div>
+        </div>
+        <div class="card-window">
+          <div class="card-chrome"><span class="card-chrome-label">FORA DA V1</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
+          <div class="card-panel"><iconify-icon icon="solar:stopwatch-linear" width="22" class="text-muted"></iconify-icon><p class="mt-2 text-sm font-medium">Tempo por processo</p><p class="mt-1 text-xs text-muted">Comparativo expectativa × realidade por setor — Fase 2.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 8. COMO MEDIMOS SUCESSO ───────────────────────── -->
+  <section id="sucesso" class="relative overflow-hidden px-6 py-24 md:py-28" style="background: var(--alt);">
+    <div data-blob class="glow-blob glow-emerald right-[6%] top-10 h-[300px] w-[300px] opacity-50"></div>
+    <div class="relative mx-auto max-w-4xl">
+      <header class="reveal mb-12 max-w-2xl">
+        <p class="kicker kicker-accent">// 07 — Prova de valor</p>
+        <h2 class="font-display mt-3 text-4xl leading-tight tracking-tight md:text-5xl">Como vamos medir sucesso</h2>
+        <p class="mt-4 text-muted">Indicadores acompanhados desde o primeiro dia — para o projeto se pagar em clareza.</p>
+      </header>
+      <div class="reveal grid gap-4 md:grid-cols-3">
+        <div class="card-window">
+          <div class="card-chrome"><span class="card-chrome-label">OTD</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
+          <div class="card-panel">
+            <p class="font-display text-4xl tracking-tight hl-accent">No prazo</p>
+            <p class="mt-2 text-sm font-medium">Entregas no prazo (OTD)</p>
+            <p class="mt-1 text-xs text-muted">Quanto do que foi combinado ficou pronto na data — o número que sustenta a cobrança.</p>
+          </div>
+        </div>
+        <div class="card-window">
+          <div class="card-chrome"><span class="card-chrome-label">TERCEIROS</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
+          <div class="card-panel">
+            <p class="font-display text-4xl tracking-tight hl-accent">Tempo fora</p>
+            <p class="mt-2 text-sm font-medium">Tempo médio em cada terceiro</p>
+            <p class="mt-1 text-xs text-muted">Quanto tempo os itens ficam em cada terceirizado — para negociar e priorizar.</p>
+          </div>
+        </div>
+        <div class="card-window">
+          <div class="card-chrome"><span class="card-chrome-label">RASTREIO</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
+          <div class="card-panel">
+            <p class="font-display text-4xl tracking-tight hl-accent">100%</p>
+            <p class="mt-2 text-sm font-medium">Das OFs com status em tempo real</p>
+            <p class="mt-1 text-xs text-muted">Toda ordem visível: não iniciada, em andamento, concluída ou parada.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 9. MODELO DE TRABALHO E INVESTIMENTO ───────────────────────── -->
+  <section id="investimento" class="page-break relative overflow-hidden px-6 py-24 md:py-28">
+    <div class="relative mx-auto max-w-4xl">
+      <header class="reveal mb-12 max-w-2xl">
+        <p class="kicker kicker-accent">// 08 — O modelo</p>
+        <h2 class="font-display mt-3 text-4xl leading-tight tracking-tight md:text-5xl">Modelo de trabalho e investimento</h2>
+        <p class="mt-4 text-muted">Em linguagem simples: você contrata um serviço contínuo, não compra um software de prateleira.</p>
+      </header>
+
+      <div class="reveal grid gap-4 md:grid-cols-2">
+        <div class="card-glass p-6">
+          <iconify-icon icon="solar:hand-shake-bold" width="26" class="hl-accent"></iconify-icon>
+          <h3 class="mt-3 text-xl font-semibold">É prestação de serviço</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Você contrata um serviço de desenvolvimento e operação do sistema. Enquanto for cliente ativo,
+            tem <mark class="spot">direito de uso pleno</mark> de tudo o que for entregue.
+          </p>
+        </div>
+        <div class="card-glass p-6">
+          <iconify-icon icon="solar:database-bold" width="26" class="hl-accent"></iconify-icon>
+          <h3 class="mt-3 text-xl font-semibold">Seus dados são sempre seus</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Estruturas de máquina, ordens e histórico pertencem à R&B e são <mark class="spot">exportáveis a qualquer momento</mark>.
+            O dado é seu, sem amarras.
+          </p>
+        </div>
+        <div class="card-glass p-6">
+          <iconify-icon icon="solar:cloud-bold" width="26" class="hl-accent"></iconify-icon>
+          <h3 class="mt-3 text-xl font-semibold">Infraestrutura custeada por você</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            A hospedagem é <mark class="spot">custeada pela R&B e operada por mim</mark> — o custo é repassado de forma transparente,
+            embutido na mensalidade ou faturado à parte, como preferir.
+          </p>
+        </div>
+        <div class="card-glass p-6">
+          <iconify-icon icon="solar:star-fall-bold" width="26" class="hl-accent"></iconify-icon>
+          <h3 class="mt-3 text-xl font-semibold">Condição especial de piloto</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Por ser o primeiro projeto neste formato, o valor é uma <mark class="spot">condição especial de piloto</mark>,
+            abaixo do preço cheio — em troca de trabalharmos juntos, de perto, na implantação.
+          </p>
+        </div>
+      </div>
+
+      <!-- valores -->
+      <div class="reveal avoid-break mt-6 terminal">
+        <div class="terminal-bar"><span class="text-xs uppercase tracking-widest text-muted">investimento.txt</span><span class="terminal-dots"><span></span><span></span><span></span></span></div>
+        <div class="terminal-row md:grid-cols-[1fr_auto] md:items-center">
+          <span class="text-sm">Fase 0 — Descoberta (curta e paga)</span>
+          <span class="tbd">[A DEFINIR]</span>
+        </div>
+        <div class="terminal-row md:grid-cols-[1fr_auto] md:items-center">
+          <span class="text-sm">Fase 1 — Implementação do MVP (preço de piloto)</span>
+          <span class="tbd">[A DEFINIR]</span>
+        </div>
+        <div class="terminal-row md:grid-cols-[1fr_auto] md:items-center">
+          <span class="text-sm">Mensalidade — suporte, evolução e hospedagem</span>
+          <span class="tbd">[A DEFINIR]</span>
+        </div>
+      </div>
+      <p class="reveal mt-4 text-xs text-muted">
+        <iconify-icon icon="solar:shield-check-linear" width="14" class="align-[-2px] hl-accent"></iconify-icon>
+        Esta é uma proposta comercial: resume o modelo em linguagem simples. As condições detalhadas ficam no contrato, à parte.
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 10. PRÓXIMOS PASSOS ───────────────────────── -->
+  <section id="proximos" class="relative overflow-hidden px-6 py-24 md:py-28" style="background: var(--alt);">
+    <div data-blob class="glow-blob glow-lime left-1/2 top-0 h-[320px] w-[420px] -translate-x-1/2 opacity-50"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <p class="reveal kicker kicker-accent">// 09 — Como começamos</p>
+      <h2 class="reveal font-display mt-3 text-4xl leading-tight tracking-tight md:text-5xl">Próximos passos</h2>
+      <p class="reveal mx-auto mt-5 max-w-xl text-muted">
+        O jeito seguro de avançar é começar pela <mark class="spot">Fase 0 — Descoberta</mark>: validamos a importação com um
+        projeto real seu, desenhamos o processo mínimo e só então fechamos escopo, prazo e valor da Fase 1 com precisão.
+      </p>
+      <div class="reveal mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a href="mailto:contato@rafaelgois.com?subject=Plano%20de%20a%C3%A7%C3%A3o%20R%26B%20—%20Fase%200" class="pixel-btn">
+          <iconify-icon icon="solar:rocket-2-bold" width="14"></iconify-icon> Agendar a Fase 0
+        </a>
+        <a href="mailto:contato@rafaelgois.com" class="btn-line">
+          <iconify-icon icon="solar:letter-linear" width="15"></iconify-icon> Tirar uma dúvida
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 11. RODAPÉ ───────────────────────── -->
+  <footer class="relative overflow-hidden border-t px-6 py-16" style="border-color: var(--line);">
+    <div class="relative mx-auto flex max-w-4xl flex-col items-center gap-5 text-center">
+      <span class="grid h-11 w-11 place-items-center bg-accent text-black" style="box-shadow:4px 4px 0 #000;">
+        <iconify-icon icon="solar:bolt-bold" width="24"></iconify-icon>
+      </span>
+      <div>
+        <p class="font-display text-2xl tracking-tight">Rafael Gois</p>
+        <p class="mt-1 text-sm text-muted">Engenharia de software para a indústria · PCP &amp; Automação</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
+        <a href="mailto:contato@rafaelgois.com" class="flex items-center gap-2 transition hover:text-fg">
+          <iconify-icon icon="solar:letter-linear" width="16"></iconify-icon> contato@rafaelgois.com
+        </a>
+        <span class="flex items-center gap-2">
+          <iconify-icon icon="solar:phone-linear" width="16"></iconify-icon> Telefone: <span class="tbd">[A DEFINIR]</span>
+        </span>
+      </div>
+      <p class="font-pixel mt-3 text-[8px] uppercase tracking-[0.15em] text-muted">Proposta · Plano de ação R&amp;B · 02/07/2026</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ─── Tema (do design system Elevate) ─── */
+    (function () {
+      const html = document.documentElement;
+      const icon = document.getElementById("themeIcon");
+      const saved = localStorage.getItem("elevate-theme");
+      if (saved) html.setAttribute("data-theme", saved);
+      const sync = () => icon.setAttribute("icon", html.getAttribute("data-theme") === "dark" ? "solar:moon-bold" : "solar:sun-bold");
+      sync();
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme", next);
+        localStorage.setItem("elevate-theme", next);
+        sync();
+      });
+    })();
+
+    /* ─── Reveal discreto por seção ─── */
+    window.addEventListener("load", function () {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!window.gsap || reduce) {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
+        return;
+      }
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray(".reveal").forEach((el) => {
+        ScrollTrigger.create({
+          trigger: el, start: "top 88%", once: true,
+          onEnter: () => gsap.to(el, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out", onStart: () => el.classList.add("is-in") }),
+        });
+      });
+      gsap.utils.toArray("[data-blob]").forEach((blob, i) => {
+        gsap.to(blob, { yPercent: i % 2 ? -16 : 16, ease: "none",
+          scrollTrigger: { trigger: blob.closest("section, footer") || document.body, start: "top bottom", end: "bottom top", scrub: true } });
+      });
+      // failsafe: nada fica invisível se o rAF travar
+      const startFrame = gsap.ticker.frame;
+      setTimeout(() => {
+        if (gsap.ticker.frame - startFrame < 5) document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
+      }, 2600);
+    });
+  </script>
+</body>
+</html>
