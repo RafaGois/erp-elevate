@@ -475,6 +475,7 @@
               <div class="terminal-row"><span class="text-sm"><span class="hl-accent">›</span> Uma ordem só existe com responsável e prazo</span></div>
               <div class="terminal-row"><span class="text-sm"><span class="hl-accent">›</span> Uma peça só sai para o terceiro com registro</span></div>
               <div class="terminal-row"><span class="text-sm"><span class="hl-accent">›</span> Um trabalho só conta como pronto quando é apontado</span></div>
+              <div class="terminal-row"><span class="text-sm"><span class="hl-accent">›</span> Cada função tem seu procedimento documentado</span></div>
               <div class="terminal-row"><span class="text-sm"><span class="hl-accent">›</span> O que travar aparece no painel. Na hora.</span></div>
             </div>
           </div>
@@ -547,6 +548,10 @@
               <td class="cell-now">O montador registra o trabalho no papel. Ou não registra.</td>
               <td class="cell-after">Apontamento em <span class="mk">segundos</span>. Leu o código na ordem impressa e tocou iniciado ou concluído.</td>
             </tr>
+            <tr>
+              <td class="cell-now">O conhecimento de cada função mora na cabeça de quem faz. Se a pessoa sai, leva junto.</td>
+              <td class="cell-after">Cada função tem seu <span class="mk">procedimento documentado</span> no sistema. O conhecimento fica na empresa.</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -618,21 +623,26 @@
         <div class="card-chrome"><span class="card-chrome-label">O QUE VOCÊ CONTRATA</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
         <div class="card-panel">
           <p class="text-sm leading-relaxed text-muted">Software sozinho não cria processo. Por isso a entrega vai além da ferramenta:</p>
-          <div class="mt-5 grid gap-6 md:grid-cols-3">
+          <div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">1/3</p>
+              <p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">1/4</p>
               <p class="mt-2 text-sm font-medium">A ferramenta</p>
               <p class="mt-1 text-xs leading-relaxed text-muted">O sistema que organiza a estrutura das máquinas, as ordens, os terceiros e o painel.</p>
             </div>
             <div>
-              <p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">2/3</p>
+              <p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">2/4</p>
               <p class="mt-2 text-sm font-medium">O desenho do processo</p>
               <p class="mt-1 text-xs leading-relaxed text-muted">Quem faz o quê, quando e como se cobra. Definido junto com vocês, antes de o sistema entrar no ar.</p>
             </div>
             <div>
-              <p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">3/3</p>
+              <p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">3/4</p>
               <p class="mt-2 text-sm font-medium">O acompanhamento da adoção</p>
               <p class="mt-1 text-xs leading-relaxed text-muted">Presença no início da operação, para o uso pegar de verdade no chão de fábrica.</p>
+            </div>
+            <div>
+              <p class="font-pixel text-[8px] uppercase tracking-wider hl-accent">4/4</p>
+              <p class="mt-2 text-sm font-medium">A procedimentalização</p>
+              <p class="mt-1 text-xs leading-relaxed text-muted">Cada função documentada dentro do sistema. O conhecimento vira patrimônio da R&amp;B, não de uma pessoa.</p>
             </div>
           </div>
         </div>
@@ -713,11 +723,31 @@
         </article>
 
         <!-- Fase 2 -->
+        <article class="phase-card avoid-break relative mb-10">
+          <span class="road-node is-scheduled"></span>
+          <div class="reveal">
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="font-display text-3xl tracking-tight">Fase 2. A procedimentalização</h3>
+              <span class="status-tag is-scheduled">O conhecimento fica na empresa</span>
+            </div>
+            <p class="mt-3 max-w-2xl text-muted">
+              Com o sistema rodando, documentamos dentro dele o trabalho de cada função. O que se faz, como se faz, em que ordem e com o que cuidar. De forma fácil e intuitiva, construído junto com quem faz.
+            </p>
+            <div class="mt-5 grid gap-3 sm:grid-cols-3">
+              <div class="card-glass p-4"><iconify-icon icon="solar:document-add-bold" width="20" class="hl-accent"></iconify-icon><p class="mt-2 text-sm font-medium">Procedimento por função</p><p class="mt-1 text-xs text-muted">Cada cargo com seu passo a passo registrado no sistema.</p></div>
+              <div class="card-glass p-4"><iconify-icon icon="solar:shield-user-bold" width="20" class="hl-accent"></iconify-icon><p class="mt-2 text-sm font-medium">Ninguém fica refém</p><p class="mt-1 text-xs text-muted">O conhecimento não sai pela porta quando alguém sai.</p></div>
+              <div class="card-glass p-4"><iconify-icon icon="solar:user-plus-bold" width="20" class="hl-accent"></iconify-icon><p class="mt-2 text-sm font-medium">Treinamento mais rápido</p><p class="mt-1 text-xs text-muted">Quem chega aprende pelo procedimento, não pela tentativa.</p></div>
+            </div>
+            <p class="mt-4 text-sm text-muted">Prazo estimado: <span class="tbd">[A DEFINIR]</span></p>
+          </div>
+        </article>
+
+        <!-- Fase 3 -->
         <article class="phase-card avoid-break relative">
           <span class="road-node is-planned"></span>
           <div class="reveal">
             <div class="flex flex-wrap items-center gap-3">
-              <h3 class="font-display text-3xl tracking-tight">Fase 2. Evolução</h3>
+              <h3 class="font-display text-3xl tracking-tight">Fase 3. Evolução</h3>
               <span class="status-tag is-planned">Futuro. Não entra agora.</span>
             </div>
             <p class="mt-3 max-w-2xl text-muted">
@@ -746,7 +776,7 @@
       <div class="reveal avoid-break grid gap-3 sm:grid-cols-3">
         <div class="card-window">
           <div class="card-chrome"><span class="card-chrome-label">FORA DA V1</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
-          <div class="card-panel"><iconify-icon icon="solar:ranking-linear" width="22" class="text-muted"></iconify-icon><p class="mt-2 text-sm font-medium">Desempenho de terceiros</p><p class="mt-1 text-xs text-muted">Vira relevante com o histórico rodando. Fica para a Fase 2.</p></div>
+          <div class="card-panel"><iconify-icon icon="solar:ranking-linear" width="22" class="text-muted"></iconify-icon><p class="mt-2 text-sm font-medium">Desempenho de terceiros</p><p class="mt-1 text-xs text-muted">Vira relevante com o histórico rodando. Fica para a Fase 3.</p></div>
         </div>
         <div class="card-window">
           <div class="card-chrome"><span class="card-chrome-label">FORA DA V1</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
@@ -754,7 +784,7 @@
         </div>
         <div class="card-window">
           <div class="card-chrome"><span class="card-chrome-label">FORA DA V1</span><span class="card-chrome-dots"><span></span><span></span><span></span></span></div>
-          <div class="card-panel"><iconify-icon icon="solar:stopwatch-linear" width="22" class="text-muted"></iconify-icon><p class="mt-2 text-sm font-medium">Tempo por processo</p><p class="mt-1 text-xs text-muted">Comparativo expectativa e realidade por setor. Fase 2.</p></div>
+          <div class="card-panel"><iconify-icon icon="solar:stopwatch-linear" width="22" class="text-muted"></iconify-icon><p class="mt-2 text-sm font-medium">Tempo por processo</p><p class="mt-1 text-xs text-muted">Comparativo expectativa e realidade por setor. Fase 3.</p></div>
         </div>
       </div>
     </div>
@@ -891,6 +921,10 @@
         </div>
         <div class="terminal-row md:grid-cols-[1fr_auto] md:items-center">
           <span class="text-sm">Fase 1. Implementação do MVP (condição especial)</span>
+          <span class="tbd">[A DEFINIR]</span>
+        </div>
+        <div class="terminal-row md:grid-cols-[1fr_auto] md:items-center">
+          <span class="text-sm">Fase 2. Procedimentalização das funções</span>
           <span class="tbd">[A DEFINIR]</span>
         </div>
         <div class="terminal-row md:grid-cols-[1fr_auto] md:items-center">

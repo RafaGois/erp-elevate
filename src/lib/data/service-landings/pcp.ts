@@ -4,6 +4,10 @@ import type { ServiceLandingPage } from "@/types/service-landing";
  * Sistemas de Controle de Produção (PCP)
  * Copy orientada a conversão para indústrias que precisam sair da planilha
  * e ganhar visibilidade real do chão de fábrica.
+ * O aplicativo e o painel são o centro da entrega, mas a página comunica
+ * o método completo em volta deles. Processo desenhado com a equipe,
+ * importação de estruturas, controle de terceirização, roteiros por função
+ * e adoção acompanhada no chão de fábrica.
  * Restrição de estilo: sem dois pontos e sem hífen em toda a copy visível.
  */
 export const pcpLanding: ServiceLandingPage = {
@@ -11,13 +15,13 @@ export const pcpLanding: ServiceLandingPage = {
   meta: {
     title: "Sistemas de Controle de Produção | Sistemas Elevate",
     description:
-      "Ordens, capacidade e chão de fábrica em um só lugar. Sistema de PCP sob medida para sua operação parar de depender de planilha e WhatsApp.",
+      "Aplicativo e painel de produção com um método completo em volta. Processo desenhado com sua equipe, importação de estruturas, controle de terceirização e roteiros por função documentados no sistema.",
   },
   hero: {
     badge: "SYS//PROD",
     headline: "Sua fábrica produz todo dia. O controle ainda está na planilha.",
     subheadline:
-      "Construímos o sistema de PCP que sua operação precisa para planejar ordens, acompanhar o chão de fábrica e entregar prazo com dados reais, não com achismo.",
+      "O aplicativo e o painel são o coração do projeto. Em volta deles entregamos o desenho do processo com sua equipe, os roteiros de cada função e a importação do que você já tem em planilha, ERP ou projeto de engenharia. A produção passa a rodar com dono, prazo e visibilidade real.",
     microProof:
       "Metal mecânica · Usinagem · Montagem · Manufatura · Serviços industriais",
     primaryCta: "Falar no WhatsApp",
@@ -26,26 +30,26 @@ export const pcpLanding: ServiceLandingPage = {
     backgroundVideo: "/ASCII_vegetation_growing_digitally_202606062000.mp4",
     terminalLabel: "PROD.STATUS",
     terminalLines: [
-      "$ ordens_producao ............ sincronizadas",
-      "$ capacidade_fabrica ........ mapeada",
+      "$ estrutura_importada ....... do seu projeto",
+      "$ ordens_producao ........... com dono e prazo",
       "$ chao_de_fabrica ........... em tempo real",
-      "$ prazos_e_alertas .......... ativos",
-      "$ estoque_materiais ......... integrado",
-      "$ indicadores_oee ........... no ar",
+      "$ terceirizacao ............. rastreada",
+      "$ roteiros_por_funcao ....... documentados",
+      "$ painel_gerencial .......... no ar",
     ],
   },
   trustBar: [
-    "PCP alinhado ao chão de fábrica",
-    "Integração com ERP e planilhas",
-    "Telas objetivas para quem opera",
-    "Entregas validadas por etapa",
+    "Processo desenhado junto com sua equipe",
+    "Importação do que você já usa hoje",
+    "Roteiros e procedimentos dentro do sistema",
+    "Implantação em fases com piloto",
     "Suporte depois da implantação",
   ],
   problem: {
     kicker: "// o problema",
     title: "Cada ordem no escuro custa prazo, retrabalho e cliente.",
     subtitle:
-      "Quando ninguém sabe o status real da produção, o atraso aparece tarde demais. A gestão decide no feeling e a fábrica apaga incêndio o dia inteiro.",
+      "Quando o trabalho não tem dono, prazo nem registro, o atraso aparece tarde demais. A cobrança vira conversa e memória, e a fábrica apaga incêndio o dia inteiro.",
     pains: [
       {
         title: "Planilha que ninguém confia",
@@ -53,14 +57,14 @@ export const pcpLanding: ServiceLandingPage = {
           "Ordens espalhadas em Excel, grupos de WhatsApp e anotações na bancada. Cada setor vê um número diferente e ninguém sabe o que realmente está em produção.",
       },
       {
-        title: "Atraso que só aparece quando já perdeu o prazo",
+        title: "Trabalho sem dono e sem prazo",
         description:
-          "Sem visibilidade por etapa, gargalo ou máquina, o problema estoura na expedição. Você descobre o atraso quando o cliente liga cobrando.",
+          "A tarefa existe, mas não tem responsável nem data combinada. Quando atrasa, a cobrança vira discussão de quem disse o quê, porque não há processo definido nem registro para sustentar.",
       },
       {
-        title: "Capacidade no chute e fila mal sequenciada",
+        title: "O que sai da fábrica some da vista",
         description:
-          "Pedidos entram sem critério claro de prioridade. Máquina ociosa num setor e sobrecarga no outro. O PCP existe no papel, mas não na prática.",
+          "Corte, usinagem e beneficiamento vão para o terceiro sem registro de saída nem previsão de retorno. O item desaparece do controle e trava a entrega sem ninguém perceber a tempo.",
       },
     ],
   },
@@ -71,157 +75,157 @@ export const pcpLanding: ServiceLandingPage = {
     afterLabel: "Como fica com a Elevate",
     before: [
       "Ordens em planilha, WhatsApp e papel na bancada",
-      "Status da produção descoberto tarde demais",
-      "Prioridade definida no feeling do dia",
-      "ERP desconectado do que acontece na fábrica",
-      "Indicador montado na véspera da reunião",
+      "Tarefa sem dono definido e cobrança na base da conversa",
+      "Projeto pronto na engenharia e produção começando no improviso",
+      "Peça no terceiro sem registro de saída nem previsão de volta",
+      "Conhecimento de cada função na cabeça de quem faz",
     ],
     after: [
-      "Ordens centralizadas com status claro por etapa",
-      "Chão de fábrica acompanhado em tempo real",
-      "Sequenciamento e capacidade com critério definido",
-      "Integração com ERP, estoque e comercial",
-      "OEE, lead time e prazo disponíveis quando precisa",
+      "Ordens centralizadas com responsável e prazo definidos",
+      "Estrutura importada da engenharia virando plano de produção",
+      "Apontamento rápido dentro do próprio fluxo do trabalho",
+      "Terceirização com saída, retorno e tempo fora registrados",
+      "Roteiros e procedimentos documentados dentro do sistema",
     ],
   },
   benefits: {
     kicker: "// o que você ganha",
-    title: "Não é ERP genérico. É controle de produção que a fábrica usa de verdade.",
+    title: "O aplicativo é o centro. O método em volta é o que faz o controle acontecer.",
     subtitle:
-      "Cada entrega resolve um ponto que hoje trava prazo, capacidade ou visibilidade na sua operação.",
+      "Software sozinho não cria processo. Por isso cada projeto sai com quatro entregas que se sustentam juntas.",
     items: [
       {
-        title: "Visibilidade que evita surpresa na expedição",
+        title: "Aplicativo e painel que a fábrica usa todo dia",
         description:
-          "Status por ordem, etapa e responsável atualizado na hora. Gestão e chão de fábrica enxergam a mesma produção, sem reunião para alinhar número.",
-        metric: "Produção clara em tempo real",
+          "Ordens com responsável e prazo, apontamento simples para quem opera e um painel que mostra o que está no prazo, atrasado ou parado. Gestão e chão de fábrica enxergam a mesma produção.",
+        metric: "Visibilidade em tempo real",
       },
       {
-        title: "Prazo prometido com base no que cabe na fábrica",
+        title: "Processo desenhado antes do sistema entrar no ar",
         description:
-          "Capacidade, fila e sequenciamento visíveis antes de comprometer data. Você promete o que consegue entregar e explica o porquê com dado.",
-        metric: "Menos atraso por promessa errada",
+          "Definimos com sua equipe quem faz o quê, quando e como se cobra. O processo não fica num manual na gaveta. Ele mora no caminho que o trabalho percorre dentro do sistema.",
+        metric: "Regras claras para operar e cobrar",
       },
       {
-        title: "Chão de fábrica que registra sem travar o trabalho",
+        title: "Roteiros e procedimentos que ficam na empresa",
         description:
-          "Telas simples para apontamento, parada e andamento. Quem opera registra rápido e o dado alimenta indicador sem planilha paralela.",
-        metric: "Apontamento que vira informação",
+          "Cada função com seu passo a passo documentado dentro do sistema. O conhecimento deixa de morar só na cabeça de quem faz e quem chega aprende pelo roteiro, não pela tentativa.",
+        metric: "Conhecimento vira patrimônio",
       },
       {
-        title: "Evolução do PCP ao MES no seu ritmo",
+        title: "Importação do que você já tem",
         description:
-          "Começa pelo essencial e cresce para coleta automática, OEE e integração com máquina quando a operação estiver pronta.",
-        metric: "Plano em fases, risco controlado",
+          "Estruturas de produto, projetos de engenharia, planilhas e dados do ERP entram no sistema sem redigitação. A produção começa planejada a partir do que já existe na sua operação.",
+        metric: "Nada de começar do zero",
       },
     ],
   },
   howItWorks: {
     kicker: "// como funciona",
-    title: "Três passos. Você valida cada um antes do próximo.",
+    title: "Três etapas. Você valida cada uma antes da próxima.",
     subtitle:
-      "Projeto de PCP pede entender a fábrica de verdade. Nada de sistema bonito que ninguém usa no chão de fábrica.",
+      "Começamos pequeno e validamos o maior risco primeiro. Nada de sistema bonito que ninguém usa no chão de fábrica.",
     steps: [
       {
         step: "01",
-        title: "Diagnóstico",
+        title: "Diagnóstico e desenho do processo",
         description:
-          "Mapeamos fluxo produtivo, gargalos, sistemas atuais e como a produção é controlada hoje. Saímos com plano por fase e ganho rápido definido.",
+          "Mapeamos o fluxo produtivo, testamos a importação com um dado real da sua operação e desenhamos o processo mínimo com quem vive a fábrica. Só então fechamos escopo e prazo com precisão.",
       },
       {
         step: "02",
-        title: "Construção",
+        title: "Construção validada",
         description:
-          "Desenvolvemos ordens, apontamentos, capacidade e integrações com entregas parciais. Sua equipe valida tela e fluxo antes de ir para a fábrica.",
+          "Desenvolvemos ordens, apontamento, terceirização e painel em entregas parciais. Sua equipe valida tela e fluxo antes de qualquer coisa ir para a fábrica.",
       },
       {
         step: "03",
-        title: "Implantação e evolução",
+        title: "Implantação e adoção",
         description:
-          "Piloto no chão de fábrica, treinamento e ajuste fino. Você fica com documentação e base pronta para crescer para MES e automação.",
+          "Piloto em um recorte da operação, treinamento e presença no início do uso. Acompanhamos até o processo pegar de verdade e os roteiros ficarem documentados.",
       },
     ],
     cta: "Quero mapear minha operação",
   },
   deliverables: {
     kicker: "// o que está incluído",
-    title: "Do chão de fábrica ao painel, em etapas claras.",
+    title: "Do diagnóstico à adoção, em etapas claras.",
     subtitle:
-      "O projeto segue um fluxo simples de mapear, construir, validar e implantar. Você sabe o que vem em cada fase.",
+      "Cada fase tem entrega definida. Você sabe o que recebe e valida antes de avançar para a próxima.",
     items: [
       {
         step: "01",
-        title: "Reunião de alinhamento e mapeamento",
+        title: "Mapeamento e desenho do processo",
         description:
-          "Entendemos como a produção funciona hoje, quais sistemas existem e o que precisa ser controlado antes de desenhar o PCP.",
+          "Entendemos como a produção funciona hoje e definimos com sua equipe quem faz o quê, quando e como se cobra, antes de desenhar qualquer tela.",
       },
       {
         step: "02",
-        title: "Desenho de fluxo e requisitos",
+        title: "Validação com dado real",
         description:
-          "Definimos ordens, etapas, apontamentos, integrações e indicadores com quem vive a operação no dia a dia.",
+          "Testamos a importação de estruturas e planilhas com um projeto de verdade da sua operação antes de construir o resto. O maior risco técnico é validado primeiro.",
       },
       {
         step: "03",
-        title: "Desenvolvimento",
+        title: "Desenvolvimento em entregas parciais",
         description:
-          "Construímos o sistema com telas objetivas, performance e integração com ERP, estoque ou planilhas conforme o escopo.",
+          "Construímos ordens, apontamento, terceirização e painel com telas objetivas, validadas por quem opera a cada entrega.",
       },
       {
         step: "04",
-        title: "Ambiente de validação",
+        title: "Piloto no chão de fábrica",
         description:
-          "Mostramos o PCP funcionando com dados reais ou simulados para sua equipe testar antes do piloto na fábrica.",
+          "Rodamos com um recorte da operação, coletamos o feedback de quem usa e refinamos fluxo e tela até ficar natural.",
       },
       {
         step: "05",
-        title: "Piloto e ajustes",
+        title: "Roteiros e procedimentos documentados",
         description:
-          "Rodamos com um recorte da operação, coletamos feedback do chão de fábrica e refinamos fluxo e tela até ficar natural.",
+          "Registramos dentro do sistema o passo a passo de cada função, construído junto com quem faz o trabalho no dia a dia.",
       },
       {
         step: "06",
-        title: "Entrega e treinamento",
+        title: "Treinamento e acompanhamento da adoção",
         description:
-          "Implantação completa, capacitação da equipe e documentação para operar e evoluir o sistema com segurança.",
+          "Capacitamos a equipe, entregamos a documentação e ficamos presentes no início da operação para o uso pegar de verdade.",
       },
     ],
   },
   capabilities: {
     kicker: "// capacidades",
-    title: "O que compõe um PCP que a fábrica adota de verdade.",
+    title: "O que compõe um controle de produção que a fábrica adota de verdade.",
     subtitle:
-      "Não é só cadastrar ordem. É montar cada peça que conecta planejamento, execução e indicador na sua operação.",
+      "Não é um aplicativo de apontamento. É cada peça que conecta planejamento, execução e cobrança na sua operação.",
     items: [
       {
-        title: "Gestão de ordens de produção",
+        title: "Importação de estruturas e dados",
         description:
-          "Emissão, priorização e acompanhamento de OP ou OS com status claro. Tudo centralizado, sem versão paralela em planilha.",
+          "A lista do que precisa ser fabricado entra a partir do projeto de engenharia, do ERP ou da planilha. A produção nasce planejada, sem redigitação.",
       },
       {
-        title: "Planejamento de capacidade",
+        title: "Ordens com responsável e prazo",
         description:
-          "Visão de carga por máquina, célula ou setor. Sequenciamento com critério definido para usar a fábrica com menos ociosidade.",
+          "Emissão, priorização e sequenciamento de ordens. Nenhum trabalho entra na fábrica sem dono e sem data. A cobrança passa a ter base.",
       },
       {
         title: "Apontamento no chão de fábrica",
         description:
-          "Registro de início, fim, parada e motivo em telas pensadas para quem opera. Dado nasce no ponto certo, na hora certa.",
+          "Iniciou, apontou. Terminou, apontou. Telas simples e leitura de código na própria ordem impressa. O registro acontece dentro do fluxo do trabalho, não no fim do dia.",
       },
       {
-        title: "Controle de prazos e alertas",
+        title: "Controle de terceirização",
         description:
-          "Prazo prometido versus andamento real, com alerta antes do atraso virar crise. Gestão age com antecedência, não no desespero.",
+          "Saída, retorno e tempo fora registrados. Você sabe o que está em cada terceiro, há quanto tempo e o que está travando a entrega da máquina.",
       },
       {
-        title: "Integração com ERP e estoque",
+        title: "Roteiros e procedimentos por função",
         description:
-          "Pedido, material e consumo conversando com o que já existe. Menos digitação dobrada e uma fonte de verdade para produção.",
+          "O jeito certo de fazer cada etapa documentado dentro do sistema. Treinamento mais rápido e conhecimento que não sai pela porta quando alguém sai.",
       },
       {
-        title: "Indicadores e painéis gerenciais",
+        title: "Painéis e indicadores gerenciais",
         description:
-          "OEE, lead time, cumprimento de prazo e produtividade disponíveis para reunião e decisão diária, sem montar planilha na véspera.",
+          "Entregas no prazo, ordens paradas, tempo em terceiro e produtividade disponíveis quando você precisa, sem montar planilha na véspera da reunião.",
       },
     ],
   },
@@ -241,10 +245,10 @@ export const pcpLanding: ServiceLandingPage = {
     ],
     for: [
       "Sua fábrica perde prazo porque ninguém vê a produção em tempo real",
-      "Ordens espalhadas em planilha geram retrabalho e número divergente",
-      "Você precisa integrar chão de fábrica, estoque e ERP num fluxo só",
-      "Quer evoluir do PCP enxuto para MES conforme a operação amadurece",
-      "Indicador de produção hoje depende de planilha montada na véspera",
+      "A tarefa não tem dono nem prazo e cobrar virou desgaste",
+      "O que vai para a terceirização some do controle até voltar",
+      "O conhecimento da produção mora na cabeça de poucas pessoas",
+      "Você quer processo e sistema crescendo juntos, em fases realistas",
     ],
   },
   socialProof: {
@@ -297,7 +301,7 @@ export const pcpLanding: ServiceLandingPage = {
     kicker: "// comparativo",
     title: "Por que não resolver com planilha ou ERP genérico.",
     subtitle:
-      "Cada atalho resolve um pedaço. A Elevate conecta chão de fábrica, dado e decisão num lugar só.",
+      "Cada atalho resolve um pedaço. A Elevate conecta processo, sistema e chão de fábrica num lugar só.",
     columns: [
       "Planilha e WhatsApp",
       "ERP genérico",
@@ -305,11 +309,11 @@ export const pcpLanding: ServiceLandingPage = {
     ],
     rows: [
       { label: "Visibilidade em tempo real do chão de fábrica", values: ["no", "partial", "yes"] },
-      { label: "Fluxo desenhado para sua operação", values: ["no", "partial", "yes"] },
-      { label: "Apontamento simples para quem opera", values: ["partial", "partial", "yes"] },
-      { label: "Integração com ERP e estoque", values: ["no", "yes", "yes"] },
-      { label: "Plano em fases com piloto na fábrica", values: ["no", "partial", "yes"] },
-      { label: "Evolução de PCP para MES no mesmo projeto", values: ["no", "no", "yes"] },
+      { label: "Ordens com responsável e prazo definidos", values: ["no", "partial", "yes"] },
+      { label: "Processo desenhado junto com quem opera", values: ["no", "no", "yes"] },
+      { label: "Controle do que sai para terceirização", values: ["no", "partial", "yes"] },
+      { label: "Roteiros e procedimentos dentro do sistema", values: ["no", "partial", "yes"] },
+      { label: "Importação do que já existe em planilha e engenharia", values: ["partial", "partial", "yes"] },
     ],
   },
   faq: {
@@ -318,34 +322,34 @@ export const pcpLanding: ServiceLandingPage = {
     subtitle: "Se a sua não estiver aqui, é só chamar no WhatsApp.",
     items: [
       {
+        question: "Vocês entregam só o aplicativo?",
+        answer:
+          "Não. O aplicativo e o painel são o centro, mas a entrega inclui o desenho do processo com sua equipe, os roteiros de cada função documentados no sistema e o acompanhamento da adoção no chão de fábrica. Software sozinho não cria processo.",
+      },
+      {
         question: "Preciso parar a produção para implantar?",
         answer:
           "Não. Começamos com piloto em um recorte da operação, ambiente de teste e treinamento gradual. A fábrica segue produzindo enquanto validamos cada fase.",
       },
       {
+        question: "E os dados que já temos hoje?",
+        answer:
+          "Aproveitamos. Estruturas de produto, projetos de engenharia e planilhas são importados para dentro do sistema. Essa importação é validada com um dado real logo no início do projeto, antes de construirmos o resto.",
+      },
+      {
         question: "Vocês substituem nosso ERP?",
         answer:
-          "Não substituímos. O PCP se conecta ao ERP, comercial e estoque que você já usa. Reduzimos digitação dobrada e damos visibilidade que o ERP sozinho não entrega no chão de fábrica.",
-      },
-      {
-        question: "Funciona para operação pequena?",
-        answer:
-          "Sim, desde que o controle manual já esteja gerando atraso, retrabalho ou número divergente. No diagnóstico definimos o escopo mínimo que já gera ganho real.",
-      },
-      {
-        question: "Quanto tempo leva um projeto de PCP?",
-        answer:
-          "Um PCP enxuto com ordens e apontamento costuma levar de 8 a 14 semanas, conforme integrações e complexidade da operação. Projetos com MES e automação são faseados.",
+          "Não substituímos. O sistema se conecta ao ERP, comercial e estoque que você já usa. Reduzimos digitação dobrada e damos a visibilidade que o ERP sozinho não entrega no chão de fábrica.",
       },
       {
         question: "A equipe do chão de fábrica vai usar mesmo?",
         answer:
-          "Esse é o critério central do projeto. Telas e fluxo são validados com quem opera antes do piloto. Sistema que ninguém usa no chão de fábrica não é entrega nossa.",
+          "Esse é o critério central do projeto. Telas e fluxo são validados com quem opera antes do piloto, o apontamento acontece dentro do próprio trabalho e ficamos presentes no início da operação. Sistema que ninguém usa não é entrega nossa.",
       },
       {
         question: "Como funciona o investimento?",
         answer:
-          "Escopo fechado por fase, com entregáveis claros. Na conversa inicial mostramos opções de escopo e prazo. Você só segue quando fizer sentido para a operação.",
+          "Escopo fechado por fase, com entregáveis claros. Começamos por um diagnóstico curto que valida o maior risco e define escopo e prazo com precisão. Você só avança quando fizer sentido para a operação.",
       },
     ],
   },
@@ -353,8 +357,8 @@ export const pcpLanding: ServiceLandingPage = {
     kicker: "// próximo passo",
     headline: "Sua fábrica já produz. Está na hora de parar de adivinhar o que está acontecendo.",
     subheadline:
-      "Me conta como vocês controlam produção hoje. Vamos ver juntos um PCP que realmente funciona no chão de fábrica.",
-    cta: "Conversar sobre meu PCP",
+      "Me conta como vocês controlam a produção hoje. Vamos desenhar juntos o processo e o sistema que funcionam no seu chão de fábrica.",
+    cta: "Conversar sobre minha produção",
     riskReversal: "Conversamos sem compromisso · resposta em até 24h",
   },
   relatedServices: [
