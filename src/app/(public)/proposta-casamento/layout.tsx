@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import "./proposta-casamento.css";
 
@@ -21,6 +21,13 @@ export const metadata: Metadata = {
   title: "Casamentos | Elevate",
   description:
     "Uma seleção delicada de filmes de casamento produzidos pela Elevate — cada história filmada com luz, sensibilidade e cuidado.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#f8f5f0",
 };
 
 export default function PropostaCasamentoLayout({

@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
 import {
   useCallback,
@@ -21,151 +20,211 @@ import {
 import { ELEVATE_WHATSAPP_URL } from "@/lib/data/contact-links";
 
 /* ──────────────────────────────────────────────────────────────────────────
-   DADOS — preencha `videoSrc`, `poster` e os `src` das imagens depois.
-   Deixados vazios de propósito para você completar sem mexer no layout.
+   DADOS — preencha `videoSrc` e `poster` depois. Deixados vazios de
+   propósito para você completar sem mexer no layout.
    ────────────────────────────────────────────────────────────────────────── */
-
-interface GalleryFrame {
-  src: string;
-  top?: string;
-  left?: string;
-  right?: string;
-  bottom?: string;
-  /** largura da moldura */
-  w: string;
-  /** rotação, ex.: "-5deg" */
-  r: string;
-  /** proporção, ex.: "3 / 4" */
-  ar: string;
-  /** intensidade do parallax (quanto maior, mais se move) */
-  depth: number;
-  /** manter visível no mobile */
-  keepMobile?: boolean;
-}
 
 interface Wedding {
   couple: string;
   title: ReactNode;
-  location: string;
-  date: string;
   videoSrc: string;
   poster: string;
-  gallery: GalleryFrame[];
 }
 
-/** Posições do "grid orgânico" ao redor do vídeo (reutilizado nas 3 dobras). */
-const GALLERY_LAYOUT: Omit<GalleryFrame, "src">[] = [
-  { top: "5%", left: "2%", w: "clamp(120px, 13vw, 215px)", r: "-5deg", ar: "3 / 4", depth: 0.2, keepMobile: true },
-  { top: "11%", right: "3%", w: "clamp(110px, 11vw, 185px)", r: "6deg", ar: "4 / 5", depth: 0.28, keepMobile: true },
-  { bottom: "7%", left: "5%", w: "clamp(130px, 13vw, 205px)", r: "4deg", ar: "5 / 4", depth: 0.18 },
-  { bottom: "9%", right: "4%", w: "clamp(120px, 12vw, 195px)", r: "-6deg", ar: "3 / 4", depth: 0.32 },
-  { top: "40%", left: "-1%", w: "clamp(90px, 8vw, 155px)", r: "3deg", ar: "1 / 1", depth: 0.38 },
-  { top: "46%", right: "-1%", w: "clamp(90px, 8vw, 155px)", r: "-4deg", ar: "1 / 1", depth: 0.42 },
-];
+interface DecorFrame {
+  top?: string;
+  left?: string;
+  right?: string;
+  bottom?: string;
+  /** largura do ornamento */
+  w: string;
+  /** rotação, ex.: "-5deg" */
+  r: string;
+  /** intensidade do parallax (quanto maior, mais se move) */
+  depth: number;
+  /** qual ornamento SVG usar (0–5) */
+  variant: number;
+  /** manter visível no mobile */
+  keepMobile?: boolean;
+}
 
-const makeGallery = (): GalleryFrame[] =>
-  GALLERY_LAYOUT.map((g) => ({ ...g, src: "" }));
+/** Ornamentos gráficos ao redor do vídeo (reutilizado nas 3 dobras). */
+const DECOR_LAYOUT: DecorFrame[] = [
+  { top: "6%", left: "3%", w: "clamp(64px, 6.5vw, 110px)", r: "-6deg", depth: 0.7, variant: 0, keepMobile: true },
+  { top: "10%", right: "4%", w: "clamp(60px, 6vw, 96px)", r: "8deg", depth: 1.0, variant: 1, keepMobile: true },
+  { bottom: "9%", left: "6%", w: "clamp(72px, 7vw, 118px)", r: "5deg", depth: 0.65, variant: 4 },
+  { bottom: "8%", right: "5%", w: "clamp(58px, 5.5vw, 92px)", r: "-8deg", depth: 1.15, variant: 5 },
+  { top: "44%", left: "1%", w: "clamp(44px, 4.5vw, 72px)", r: "0deg", depth: 1.35, variant: 3 },
+  { top: "48%", right: "1%", w: "clamp(46px, 4.5vw, 74px)", r: "0deg", depth: 1.5, variant: 2 },
+];
 
 const WEDDINGS: Wedding[] = [
   {
-    couple: "Casal 01",
+    couple: "Rosalina e Benoni",
     title: (
       <>
-        Nome <em>&amp;</em> Nome
+        Rosalina <em>&amp;</em> Benoni
       </>
     ),
-    location: "Cidade, Estado",
-    date: "Mês · Ano",
-    videoSrc: "https://www.youtube.com/embed/_A4V0KMMcV4?si=0hpICWKdjW5Eg73N",
+    videoSrc: "https://youtu.be/_A4V0KMMcV4?si=XWXrujcYRCAvtEc3",
     poster: "",
-    gallery: makeGallery(),
   },
   {
-    couple: "Casal 02",
+    couple: "Maria e Claudinei",
     title: (
       <>
-        Nome <em>&amp;</em> Nome
+        Maria <em>&amp;</em> Claudinei
       </>
     ),
-    location: "Cidade, Estado",
-    date: "Mês · Ano",
-    videoSrc: "",
+    videoSrc: "https://youtu.be/hmBhgzz04p4?si=UU_rPaX-5YVTr8n8",
     poster: "",
-    gallery: makeGallery(),
   },
   {
-    couple: "Casal 03",
+    couple: "Taíssa e Flávio",
     title: (
       <>
-        Nome <em>&amp;</em> Nome
+        Taíssa <em>&amp;</em> Flávio
       </>
     ),
-    location: "Cidade, Estado",
-    date: "Mês · Ano",
-    videoSrc: "",
+    videoSrc: "https://youtu.be/SXQ4ggCRFQY?si=P0yMai_Q7jLlNmff",
     poster: "",
-    gallery: makeGallery(),
   },
 ];
 
 const ROMAN = ["I", "II", "III"];
 
-const DOTS = ["Início", "Filme I", "Filme II", "Filme III", "Convite"];
+/** Registro fotográfico — galeria orgânica exibida após os filmes. */
+const GALLERY_IMAGES = [
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824069/DSC01839_t4mhed.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824069/IMG_6927_qkdo3n.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824069/DSC01370-2_umsqtb.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824069/DSC01317_ifpzgh.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824068/DSC00696_jxm4uc.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824068/DSC00061_mahvtk.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824068/DSC00619_zkwo0i.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824068/DSC00505_dyrswh.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824068/DSC00028_ua3adi.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824068/DSC00075_hagq3f.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824067/CASAMENTO-581_tkouo2.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824067/CASAMENTO-586_ui07zi.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824066/CASAMENTO-564_trd52l.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824067/DSC00010_pkgtfw.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824066/CASAMENTO-552_rdznh0.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824066/CASAMENTO-395_yarcri.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824066/CASAMENTO-540_fhvnno.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824064/CASAMENTO-364_bnncwg.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824065/CASAMENTO-394_sqaf4z.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824064/CASAMENTO-143_gpqjlt.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824064/CASAMENTO-201_uagjub.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824064/CASAMENTO-163_hmglkq.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824064/CASAMENTO-199_ylitpy.webp",
+  "https://res.cloudinary.com/dqhuetzv9/image/upload/v1784824063/CASAMENTO-36_alutzr.webp",
+];
+
+/** Pequena rotação determinística por índice — dá o ar "orgânico" ao grid. */
+const tiltFor = (i: number) => {
+  const seq = [-1.6, 1.1, -0.6, 1.8, -1.2, 0.7, -1.9, 1.4];
+  return seq[i % seq.length];
+};
+
+const DOTS = ["Início", "Filme I", "Filme II", "Filme III", "Galeria", "Convite"];
 const TOTAL = DOTS.length;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Extrai o ID de URLs youtube.com / youtu.be / shorts. */
-function getYoutubeId(url: string): string | null {
-  try {
-    const u = new URL(url);
-    const host = u.hostname.replace(/^www\./, "");
-    if (host === "youtu.be") {
-      const id = u.pathname.split("/").filter(Boolean)[0];
-      return id || null;
-    }
-    if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com") {
-      if (u.pathname === "/watch") return u.searchParams.get("v");
-      const parts = u.pathname.split("/").filter(Boolean);
-      if (parts[0] === "embed" || parts[0] === "shorts" || parts[0] === "live") {
-        return parts[1] || null;
-      }
-    }
-  } catch {
-    return null;
-  }
-  return null;
-}
-
-/** Se já for /embed/, usa a URL como veio; senão monta a partir do ID. */
+/**
+ * Links do YouTube (youtu.be / youtube.com) não são arquivos de mídia —
+ * a tag <video> não consegue tocá-los (fica preto). Convertemos para o
+ * embed oficial nesses casos; qualquer outro link (ex.: .mp4) usa <video>.
+ */
 function getYoutubeEmbedSrc(url: string): string | null {
   try {
     const u = new URL(url);
     const host = u.hostname.replace(/^www\./, "");
-    if (host === "youtube.com" && u.pathname.startsWith("/embed/")) {
-      return url;
+    let id: string | null = null;
+
+    if (host === "youtu.be") {
+      id = u.pathname.split("/").filter(Boolean)[0] ?? null;
+    } else if (["youtube.com", "m.youtube.com", "music.youtube.com"].includes(host)) {
+      if (u.pathname === "/watch") {
+        id = u.searchParams.get("v");
+      } else {
+        const parts = u.pathname.split("/").filter(Boolean);
+        if (["embed", "shorts", "live"].includes(parts[0])) id = parts[1] ?? null;
+      }
     }
+
+    return id ? `https://www.youtube.com/embed/${id}` : null;
   } catch {
     return null;
   }
-  const id = getYoutubeId(url);
-  return id ? `https://www.youtube.com/embed/${id}` : null;
 }
 
-/* ──────────────────────────── Placeholders ──────────────────────────── */
+/* ──────────────────────── Ornamentos decorativos (SVG) ──────────────────────── */
+/** Line-art delicado — anel, halo, ramo, flourish, confete e diamante. */
+function Ornament({ variant }: { variant: number }) {
+  const common = {
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.15,
+    strokeLinecap: "round" as const,
+  };
 
-function Photo({ src, alt }: { src?: string; alt?: string }) {
-  return (
-    <div className="wd-photo-inner">
-      {src ? (
-        <img src={src} alt={alt ?? ""} className="wd-photo-img" loading="lazy" />
-      ) : (
-        <div className="wd-ph" aria-hidden>
-          <span className="wd-ph-mark">Imagem</span>
-        </div>
-      )}
-    </div>
-  );
+  switch (variant) {
+    case 0: // ramo delicado
+      return (
+        <svg viewBox="0 0 100 140" aria-hidden>
+          <path d="M50 132 C 50 98, 50 64, 50 16" {...common} />
+          <path d="M50 96 C 39 88, 27 84, 18 70" {...common} />
+          <path d="M50 96 C 61 88, 73 84, 82 70" {...common} />
+          <path d="M50 62 C 41 56, 31 52, 24 40" {...common} />
+          <path d="M50 62 C 59 56, 69 52, 76 40" {...common} />
+          <circle cx="50" cy="13" r="3" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case 1: // aliança
+      return (
+        <svg viewBox="0 0 100 100" aria-hidden>
+          <circle cx="50" cy="52" r="30" {...common} />
+          <circle cx="50" cy="17" r="2.4" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case 2: // halo / arco
+      return (
+        <svg viewBox="0 0 100 60" aria-hidden>
+          <path d="M12 55 A 38 38 0 1 1 88 55" {...common} />
+        </svg>
+      );
+    case 3: // confete de pontos
+      return (
+        <svg viewBox="0 0 100 100" aria-hidden fill="currentColor">
+          <circle cx="18" cy="28" r="2.3" />
+          <circle cx="52" cy="14" r="1.5" />
+          <circle cx="76" cy="42" r="2.8" />
+          <circle cx="38" cy="58" r="1.7" />
+          <circle cx="66" cy="76" r="2.1" />
+          <circle cx="16" cy="80" r="1.4" />
+        </svg>
+      );
+    case 4: // flourish
+      return (
+        <svg viewBox="0 0 140 60" aria-hidden>
+          <path
+            d="M4 46 C 30 10, 54 56, 80 20 C 100 -6, 120 30, 136 14"
+            {...common}
+          />
+          <circle cx="4" cy="46" r="1.8" fill="currentColor" stroke="none" />
+          <circle cx="136" cy="14" r="1.8" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    default: // diamante
+      return (
+        <svg viewBox="0 0 100 100" aria-hidden>
+          <path d="M50 10 L82 50 L50 90 L18 50 Z" {...common} />
+          <circle cx="50" cy="50" r="2.4" fill="currentColor" stroke="none" />
+        </svg>
+      );
+  }
 }
 
 function FilmPlayer({ src, poster }: { src?: string; poster?: string }) {
@@ -186,8 +245,7 @@ function FilmPlayer({ src, poster }: { src?: string; poster?: string }) {
       <iframe
         className="wd-video-el"
         src={embedSrc}
-        title="YouTube video player"
-        frameBorder={0}
+        title="Vídeo do casamento"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen
@@ -209,35 +267,25 @@ function FilmPlayer({ src, poster }: { src?: string; poster?: string }) {
 
 /* ──────────────────────────── Dobra de vídeo ──────────────────────────── */
 
-function WeddingSlide({
-  w,
-  i,
-  active,
-}: {
-  w: Wedding;
-  i: number;
-  active: boolean;
-}) {
+function WeddingSlide({ w, i }: { w: Wedding; i: number }) {
   return (
-    <section className="wd-slide" aria-label={`Filme ${i + 1}`} aria-hidden={!active}>
+    <section className="wd-slide" aria-label={`Filme ${i + 1}`}>
       <div className="wd-stage">
-        {w.gallery.map((g, gi) => (
+        {DECOR_LAYOUT.map((d, di) => (
           <div
-            key={gi}
-            className={`wd-frame-pos${g.keepMobile ? " wd-frame-keep" : ""}`}
-            data-depth={g.depth}
+            key={di}
+            className={`wd-frame-pos${d.keepMobile ? " wd-frame-keep" : ""}`}
+            data-depth={d.depth}
             style={{
-              top: g.top,
-              left: g.left,
-              right: g.right,
-              bottom: g.bottom,
-              width: g.w,
+              top: d.top,
+              left: d.left,
+              right: d.right,
+              bottom: d.bottom,
+              width: d.w,
             }}
           >
-            <div className="wd-frame" style={{ ["--r" as string]: g.r } as CSSProperties}>
-              <div className="wd-photo" style={{ ["--ar" as string]: g.ar } as CSSProperties}>
-                <Photo src={g.src} alt={`${w.couple} — foto ${gi + 1}`} />
-              </div>
+            <div className="wd-frame wd-ornament" style={{ ["--r" as string]: d.r } as CSSProperties}>
+              <Ornament variant={d.variant} />
             </div>
           </div>
         ))}
@@ -249,20 +297,52 @@ function WeddingSlide({
 
         <div className="wd-video-wrap wd-reveal">
           <div className="wd-video-card">
-            {/* Monta o iframe só na dobra ativa — evita falha de load em slides off-screen */}
-            {active ? (
-              <FilmPlayer src={w.videoSrc} poster={w.poster} />
-            ) : (
-              <div className="wd-video-el wd-ph wd-ph-video" aria-hidden />
-            )}
+            <FilmPlayer src={w.videoSrc} poster={w.poster} />
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
 
-        <p className="wd-film-meta wd-reveal">
-          {w.location}
-          <span className="dot">·</span>
-          {w.date}
-        </p>
+/* ──────────────────────────── Dobra de galeria ──────────────────────────── */
+
+function GallerySlide() {
+  return (
+    <section className="wd-slide wd-gallery-slide" aria-label="Galeria">
+      <div className="wd-gallery-wrap">
+        <header className="wd-gallery-head">
+          <span className="wd-kicker wd-kicker-gold wd-reveal">Registro</span>
+          <h2 className="wd-gallery-title wd-serif wd-reveal">
+            Instantes de <em>luz</em>
+          </h2>
+          <p className="wd-gallery-sub wd-reveal">
+            Fragmentos dos casamentos que já filmamos — um retrato do olhar
+            que colocamos em cada história.
+          </p>
+        </header>
+
+        <div className="wd-gallery-scroll">
+          <div className="wd-gallery-grid">
+            {GALLERY_IMAGES.map((src, i) => (
+              <figure className="wd-gallery-item" key={src}>
+                <div
+                  className="wd-gallery-card"
+                  style={{ ["--t" as string]: `${tiltFor(i)}deg` }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className="wd-gallery-img"
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </figure>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -309,6 +389,7 @@ export default function WeddingDeck() {
       filter: "blur(8px)",
     });
     gsap.set(root.querySelectorAll(".wd-frame"), { opacity: 0 });
+    gsap.set(root.querySelectorAll(".wd-gallery-item"), { opacity: 0, y: 20 });
   }, []);
 
   /* ── Intro "Bem-vindo" — entrada e saída, tudo em GSAP ── */
@@ -350,26 +431,34 @@ export default function WeddingDeck() {
     };
   }, []);
 
+  const getSlideWidth = useCallback(() => {
+    return rootRef.current?.clientWidth || window.innerWidth;
+  }, []);
+
   /* ── Move a trilha horizontal (apresentação) ── */
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
     gsap.to(track, {
-      x: -index * window.innerWidth,
+      x: -index * getSlideWidth(),
       duration: 1.1,
       ease: "power3.inOut",
       overwrite: true,
     });
-  }, [index]);
+  }, [index, getSlideWidth]);
 
-  /* Reposiciona a trilha ao redimensionar (sem animar). */
+  /* Reposiciona a trilha ao redimensionar (sem animar) — inclui barra do mobile. */
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-    const onResize = () => gsap.set(track, { x: -index * window.innerWidth });
+    const onResize = () => gsap.set(track, { x: -index * getSlideWidth() });
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [index]);
+    window.visualViewport?.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.visualViewport?.removeEventListener("resize", onResize);
+    };
+  }, [index, getSlideWidth]);
 
   /* ── Reveal dos elementos da dobra ativa ── */
   useEffect(() => {
@@ -382,10 +471,12 @@ export default function WeddingDeck() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const items = slide.querySelectorAll<HTMLElement>(".wd-reveal");
     const frames = slide.querySelectorAll<HTMLElement>(".wd-frame");
+    const photos = slide.querySelectorAll<HTMLElement>(".wd-gallery-item");
 
     if (reduce) {
       gsap.set(items, { opacity: 1, y: 0, filter: "none" });
       gsap.set(frames, { opacity: 1 });
+      gsap.set(photos, { opacity: 1, y: 0 });
       return;
     }
 
@@ -409,9 +500,22 @@ export default function WeddingDeck() {
       stagger: 0.07,
       delay: 0.15,
     });
+
+    if (photos.length) {
+      gsap.killTweensOf(photos);
+      gsap.set(photos, { opacity: 0, y: 20 });
+      gsap.to(photos, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        stagger: 0.035,
+        delay: 0.1,
+      });
+    }
   }, [index, introDone]);
 
-  /* ── Parallax das imagens ao redor conforme o cursor (dobra ativa) ── */
+  /* ── Parallax dos ornamentos conforme o cursor (só desktop / pointer fino) ── */
   useEffect(() => {
     if (!introDone) return;
     const track = trackRef.current;
@@ -420,35 +524,39 @@ export default function WeddingDeck() {
     if (!slide) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (reduce || !finePointer) return;
 
     const frames = Array.from(
       slide.querySelectorAll<HTMLElement>(".wd-frame-pos")
     );
     if (!frames.length) return;
 
+    const RANGE = 16;
     const setters = frames.map((el) => ({
       el,
       depth: parseFloat(el.dataset.depth || "1"),
-      xTo: gsap.quickTo(el, "x", { duration: 4.5, ease: "sine.out" }),
-      yTo: gsap.quickTo(el, "y", { duration: 4.5, ease: "sine.out" }),
+      xTo: gsap.quickTo(el, "x", { duration: 1.35, ease: "sine.out" }),
+      yTo: gsap.quickTo(el, "y", { duration: 1.35, ease: "sine.out" }),
     }));
 
     const onMove = (e: PointerEvent) => {
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+      const w = getSlideWidth();
+      const h = rootRef.current?.clientHeight || window.innerHeight;
+      const nx = (e.clientX / w) * 2 - 1;
+      const ny = (e.clientY / h) * 2 - 1;
       setters.forEach((s) => {
-        s.xTo(nx * 1.6 * s.depth);
-        s.yTo(ny * 1.6 * s.depth);
+        s.xTo(nx * RANGE * s.depth);
+        s.yTo(ny * RANGE * s.depth);
       });
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       window.removeEventListener("pointermove", onMove);
-      frames.forEach((el) => gsap.set(el, { x: 0, y: 0 }));
+      frames.forEach((el) => gsap.set(el, { clearProps: "x,y" }));
     };
-  }, [index, introDone]);
+  }, [index, introDone, getSlideWidth]);
 
   /* ── Teclado ── */
   useEffect(() => {
@@ -468,7 +576,19 @@ export default function WeddingDeck() {
     if (!introDone) return;
     let lock = false;
     const onWheel = (e: WheelEvent) => {
-      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      const horizontalDominant = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      const scrollEl = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+        ".wd-gallery-scroll"
+      );
+
+      if (scrollEl && !horizontalDominant) {
+        const { scrollTop, scrollHeight, clientHeight } = scrollEl;
+        const atTop = scrollTop <= 1;
+        const atBottom = scrollTop + clientHeight >= scrollHeight - 1;
+        if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) return;
+      }
+
+      const d = horizontalDominant ? e.deltaX : e.deltaY;
       if (Math.abs(d) < 24 || lock) return;
       lock = true;
       if (d > 0) next();
@@ -479,22 +599,30 @@ export default function WeddingDeck() {
     return () => window.removeEventListener("wheel", onWheel);
   }, [introDone, next, prev]);
 
-  /* ── Swipe (touch) ── */
+  /* ── Swipe (touch) — ignora gesto em cima do player / botões ── */
   useEffect(() => {
     if (!introDone) return;
     const root = rootRef.current;
     if (!root) return;
     let sx = 0, sy = 0, touching = false;
     const start = (e: TouchEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("iframe, video, a, button, .wd-video-card")) {
+        touching = false;
+        return;
+      }
       const t = e.changedTouches[0];
-      sx = t.clientX; sy = t.clientY; touching = true;
+      sx = t.clientX;
+      sy = t.clientY;
+      touching = true;
     };
     const end = (e: TouchEvent) => {
       if (!touching) return;
       touching = false;
       const t = e.changedTouches[0];
-      const dx = t.clientX - sx, dy = t.clientY - sy;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      const dx = t.clientX - sx;
+      const dy = t.clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         if (dx < 0) next();
         else prev();
       }
@@ -534,7 +662,8 @@ export default function WeddingDeck() {
               </p>
               <div className="wd-cover-hint wd-reveal">
                 <span className="wd-rule" />
-                <span>Navegue para o lado</span>
+                <span className="wd-cover-hint-desktop">Navegue para o lado</span>
+                <span className="wd-cover-hint-mobile">Deslize para o lado</span>
                 <ChevronRight size={16} strokeWidth={1.4} />
               </div>
             </div>
@@ -542,10 +671,13 @@ export default function WeddingDeck() {
 
           {/* 1—3 · FILMES */}
           {WEDDINGS.map((w, i) => (
-            <WeddingSlide key={i} w={w} i={i} active={index === i + 1} />
+            <WeddingSlide key={i} w={w} i={i} />
           ))}
 
-          {/* 4 · ENCERRAMENTO */}
+          {/* 4 · GALERIA */}
+          <GallerySlide />
+
+          {/* 5 · ENCERRAMENTO */}
           <section className="wd-slide" aria-label="Encerramento">
             <div className="wd-close">
               <span className="wd-kicker wd-kicker-gold wd-reveal">
