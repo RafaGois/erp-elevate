@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" fill="none" aria-hidden="true">
-  <!-- Elevate mark  fundo transparente -->
+  <!-- Elevate mark — fundo transparente -->
   <g fill="#12110f">
     <!-- Barra esquerda (mais curta) -->
     <path d="M38 28 L92 148 L68 160 L14 40 Z"/>
@@ -7,7 +7,7 @@
     <path d="M168 18 L108 188 L84 176 L144 6 Z"/>
     <!-- Ponte horizontal -->
     <rect x="62" y="96" width="72" height="10" rx="1"/>
-    <!-- Ponto -->
-    <circle cx="78" cy="198" r="11"/>
+    <!-- Ponto (abaixo e levemente à esquerda) -->
+    <circle cx="70" cy="198" r="11"/>
   </g>
 </svg>
