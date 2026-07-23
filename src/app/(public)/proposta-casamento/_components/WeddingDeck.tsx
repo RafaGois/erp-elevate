@@ -76,7 +76,7 @@ const WEDDINGS: Wedding[] = [
     ),
     location: "Cidade, Estado",
     date: "Mês · Ano",
-    videoSrc: "https://youtu.be/_A4V0KMMcV4?si=XWXrujcYRCAvtEc3",
+    videoSrc: "https://www.youtube.com/embed/_A4V0KMMcV4?si=0hpICWKdjW5Eg73N",
     poster: "",
     gallery: makeGallery(),
   },
@@ -137,6 +137,21 @@ function getYoutubeId(url: string): string | null {
   return null;
 }
 
+/** Se já for /embed/, usa a URL como veio; senão monta a partir do ID. */
+function getYoutubeEmbedSrc(url: string): string | null {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\./, "");
+    if (host === "youtube.com" && u.pathname.startsWith("/embed/")) {
+      return url;
+    }
+  } catch {
+    return null;
+  }
+  const id = getYoutubeId(url);
+  return id ? `https://www.youtube.com/embed/${id}` : null;
+}
+
 /* ──────────────────────────── Placeholders ──────────────────────────── */
 
 function Photo({ src, alt }: { src?: string; alt?: string }) {
@@ -165,17 +180,17 @@ function FilmPlayer({ src, poster }: { src?: string; poster?: string }) {
     );
   }
 
-  const ytId = getYoutubeId(src);
-  if (ytId) {
+  const embedSrc = getYoutubeEmbedSrc(src);
+  if (embedSrc) {
     return (
       <iframe
         className="wd-video-el"
-        src={`https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&playsinline=1`}
-        title="Filme de casamento"
+        src={embedSrc}
+        title="YouTube video player"
+        frameBorder={0}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-        loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
       />
     );
   }
@@ -194,9 +209,17 @@ function FilmPlayer({ src, poster }: { src?: string; poster?: string }) {
 
 /* ──────────────────────────── Dobra de vídeo ──────────────────────────── */
 
-function WeddingSlide({ w, i }: { w: Wedding; i: number }) {
+function WeddingSlide({
+  w,
+  i,
+  active,
+}: {
+  w: Wedding;
+  i: number;
+  active: boolean;
+}) {
   return (
-    <section className="wd-slide" aria-label={`Filme ${i + 1}`}>
+    <section className="wd-slide" aria-label={`Filme ${i + 1}`} aria-hidden={!active}>
       <div className="wd-stage">
         {w.gallery.map((g, gi) => (
           <div
@@ -226,7 +249,12 @@ function WeddingSlide({ w, i }: { w: Wedding; i: number }) {
 
         <div className="wd-video-wrap wd-reveal">
           <div className="wd-video-card">
-            <FilmPlayer src={w.videoSrc} poster={w.poster} />
+            {/* Monta o iframe só na dobra ativa — evita falha de load em slides off-screen */}
+            {active ? (
+              <FilmPlayer src={w.videoSrc} poster={w.poster} />
+            ) : (
+              <div className="wd-video-el wd-ph wd-ph-video" aria-hidden />
+            )}
           </div>
         </div>
 
@@ -514,7 +542,7 @@ export default function WeddingDeck() {
 
           {/* 1—3 · FILMES */}
           {WEDDINGS.map((w, i) => (
-            <WeddingSlide key={i} w={w} i={i} />
+            <WeddingSlide key={i} w={w} i={i} active={index === i + 1} />
           ))}
 
           {/* 4 · ENCERRAMENTO */}
