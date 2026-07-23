@@ -76,7 +76,7 @@ const WEDDINGS: Wedding[] = [
     ),
     location: "Cidade, Estado",
     date: "Mês · Ano",
-    videoSrc: "",
+    videoSrc: "https://youtu.be/_A4V0KMMcV4?si=XWXrujcYRCAvtEc3",
     poster: "",
     gallery: makeGallery(),
   },
@@ -115,6 +115,28 @@ const TOTAL = DOTS.length;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** Extrai o ID de URLs youtube.com / youtu.be / shorts. */
+function getYoutubeId(url: string): string | null {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\./, "");
+    if (host === "youtu.be") {
+      const id = u.pathname.split("/").filter(Boolean)[0];
+      return id || null;
+    }
+    if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com") {
+      if (u.pathname === "/watch") return u.searchParams.get("v");
+      const parts = u.pathname.split("/").filter(Boolean);
+      if (parts[0] === "embed" || parts[0] === "shorts" || parts[0] === "live") {
+        return parts[1] || null;
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 /* ──────────────────────────── Placeholders ──────────────────────────── */
 
 function Photo({ src, alt }: { src?: string; alt?: string }) {
@@ -132,25 +154,41 @@ function Photo({ src, alt }: { src?: string; alt?: string }) {
 }
 
 function FilmPlayer({ src, poster }: { src?: string; poster?: string }) {
-  if (src) {
+  if (!src) {
     return (
-      <video
+      <div className="wd-video-el wd-ph wd-ph-video" aria-hidden>
+        <span className="wd-ph-ring">
+          <Play size={22} strokeWidth={1.2} />
+        </span>
+        <span className="wd-ph-mark">Vídeo do casamento</span>
+      </div>
+    );
+  }
+
+  const ytId = getYoutubeId(src);
+  if (ytId) {
+    return (
+      <iframe
         className="wd-video-el"
-        src={src}
-        poster={poster || undefined}
-        controls
-        playsInline
-        preload="metadata"
+        src={`https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&playsinline=1`}
+        title="Filme de casamento"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
       />
     );
   }
+
   return (
-    <div className="wd-video-el wd-ph wd-ph-video" aria-hidden>
-      <span className="wd-ph-ring">
-        <Play size={22} strokeWidth={1.2} />
-      </span>
-      <span className="wd-ph-mark">Vídeo do casamento</span>
-    </div>
+    <video
+      className="wd-video-el"
+      src={src}
+      poster={poster || undefined}
+      controls
+      playsInline
+      preload="metadata"
+    />
   );
 }
 
