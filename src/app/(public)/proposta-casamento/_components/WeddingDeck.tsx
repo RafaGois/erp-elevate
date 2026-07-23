@@ -55,12 +55,12 @@ interface Wedding {
 
 /** Posições do "grid orgânico" ao redor do vídeo (reutilizado nas 3 dobras). */
 const GALLERY_LAYOUT: Omit<GalleryFrame, "src">[] = [
-  { top: "5%", left: "2%", w: "clamp(120px, 13vw, 215px)", r: "-5deg", ar: "3 / 4", depth: 1.3, keepMobile: true },
-  { top: "11%", right: "3%", w: "clamp(110px, 11vw, 185px)", r: "6deg", ar: "4 / 5", depth: 1.75, keepMobile: true },
-  { bottom: "7%", left: "5%", w: "clamp(130px, 13vw, 205px)", r: "4deg", ar: "5 / 4", depth: 1.15 },
-  { bottom: "9%", right: "4%", w: "clamp(120px, 12vw, 195px)", r: "-6deg", ar: "3 / 4", depth: 1.95 },
-  { top: "40%", left: "-1%", w: "clamp(90px, 8vw, 155px)", r: "3deg", ar: "1 / 1", depth: 2.25 },
-  { top: "46%", right: "-1%", w: "clamp(90px, 8vw, 155px)", r: "-4deg", ar: "1 / 1", depth: 2.45 },
+  { top: "5%", left: "2%", w: "clamp(120px, 13vw, 215px)", r: "-5deg", ar: "3 / 4", depth: 0.2, keepMobile: true },
+  { top: "11%", right: "3%", w: "clamp(110px, 11vw, 185px)", r: "6deg", ar: "4 / 5", depth: 0.28, keepMobile: true },
+  { bottom: "7%", left: "5%", w: "clamp(130px, 13vw, 205px)", r: "4deg", ar: "5 / 4", depth: 0.18 },
+  { bottom: "9%", right: "4%", w: "clamp(120px, 12vw, 195px)", r: "-6deg", ar: "3 / 4", depth: 0.32 },
+  { top: "40%", left: "-1%", w: "clamp(90px, 8vw, 155px)", r: "3deg", ar: "1 / 1", depth: 0.38 },
+  { top: "46%", right: "-1%", w: "clamp(90px, 8vw, 155px)", r: "-4deg", ar: "1 / 1", depth: 0.42 },
 ];
 
 const makeGallery = (): GalleryFrame[] =>
@@ -76,7 +76,7 @@ const WEDDINGS: Wedding[] = [
     ),
     location: "Cidade, Estado",
     date: "Mês · Ano",
-    videoSrc: "",
+    videoSrc: "https://youtu.be/_A4V0KMMcV4?si=XWXrujcYRCAvtEc3",
     poster: "",
     gallery: makeGallery(),
   },
@@ -115,6 +115,28 @@ const TOTAL = DOTS.length;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** Extrai o ID de URLs youtube.com / youtu.be / shorts. */
+function getYoutubeId(url: string): string | null {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\./, "");
+    if (host === "youtu.be") {
+      const id = u.pathname.split("/").filter(Boolean)[0];
+      return id || null;
+    }
+    if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com") {
+      if (u.pathname === "/watch") return u.searchParams.get("v");
+      const parts = u.pathname.split("/").filter(Boolean);
+      if (parts[0] === "embed" || parts[0] === "shorts" || parts[0] === "live") {
+        return parts[1] || null;
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 /* ──────────────────────────── Placeholders ──────────────────────────── */
 
 function Photo({ src, alt }: { src?: string; alt?: string }) {
@@ -132,25 +154,41 @@ function Photo({ src, alt }: { src?: string; alt?: string }) {
 }
 
 function FilmPlayer({ src, poster }: { src?: string; poster?: string }) {
-  if (src) {
+  if (!src) {
     return (
-      <video
+      <div className="wd-video-el wd-ph wd-ph-video" aria-hidden>
+        <span className="wd-ph-ring">
+          <Play size={22} strokeWidth={1.2} />
+        </span>
+        <span className="wd-ph-mark">Vídeo do casamento</span>
+      </div>
+    );
+  }
+
+  const ytId = getYoutubeId(src);
+  if (ytId) {
+    return (
+      <iframe
         className="wd-video-el"
-        src={src}
-        poster={poster || undefined}
-        controls
-        playsInline
-        preload="metadata"
+        src={`https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&playsinline=1`}
+        title="Filme de casamento"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
       />
     );
   }
+
   return (
-    <div className="wd-video-el wd-ph wd-ph-video" aria-hidden>
-      <span className="wd-ph-ring">
-        <Play size={22} strokeWidth={1.2} />
-      </span>
-      <span className="wd-ph-mark">Vídeo do casamento</span>
-    </div>
+    <video
+      className="wd-video-el"
+      src={src}
+      poster={poster || undefined}
+      controls
+      playsInline
+      preload="metadata"
+    />
   );
 }
 
@@ -364,16 +402,16 @@ export default function WeddingDeck() {
     const setters = frames.map((el) => ({
       el,
       depth: parseFloat(el.dataset.depth || "1"),
-      xTo: gsap.quickTo(el, "x", { duration: 1, ease: "power3.out" }),
-      yTo: gsap.quickTo(el, "y", { duration: 1, ease: "power3.out" }),
+      xTo: gsap.quickTo(el, "x", { duration: 4.5, ease: "sine.out" }),
+      yTo: gsap.quickTo(el, "y", { duration: 4.5, ease: "sine.out" }),
     }));
 
     const onMove = (e: PointerEvent) => {
       const nx = (e.clientX / window.innerWidth) * 2 - 1;
       const ny = (e.clientY / window.innerHeight) * 2 - 1;
       setters.forEach((s) => {
-        s.xTo(nx * 30 * s.depth);
-        s.yTo(ny * 30 * s.depth);
+        s.xTo(nx * 1.6 * s.depth);
+        s.yTo(ny * 1.6 * s.depth);
       });
     };
 
