@@ -317,8 +317,8 @@ function GallerySlide() {
             Instantes de <em>luz</em>
           </h2>
           <p className="wd-gallery-sub wd-reveal">
-            Fragmentos dos casamentos que já filmamos — um retrato do olhar
-            que colocamos em cada história.
+            Algumas fotos dos casamentos que filmamos, com o mesmo olhar que
+            leva para as imagens em movimento.
           </p>
         </header>
 
@@ -648,7 +648,7 @@ export default function WeddingDeck() {
           <section className="wd-slide" aria-label="Início">
             <div className="wd-cover">
               <span className="wd-kicker wd-kicker-gold wd-reveal">
-                Elevate · Filmes de Casamento
+                Filmes de Casamento
               </span>
               <h1 className="wd-cover-title wd-serif wd-reveal">
                 Histórias
@@ -656,9 +656,8 @@ export default function WeddingDeck() {
                 feitas de <em>luz</em>
               </h1>
               <p className="wd-cover-sub wd-reveal">
-                Uma seleção de três filmes que traduzem o dia mais importante em
-                imagem, tempo e emoção. Cada história, filmada com delicadeza —
-                para ser revivida para sempre.
+                Três filmes feitos com calma e cuidado, para guardar o que o dia
+                teve de mais verdadeiro.
               </p>
               <div className="wd-cover-hint wd-reveal">
                 <span className="wd-rule" />
@@ -681,14 +680,13 @@ export default function WeddingDeck() {
           <section className="wd-slide" aria-label="Encerramento">
             <div className="wd-close">
               <span className="wd-kicker wd-kicker-gold wd-reveal">
-                Vamos filmar a sua história
+                Seu dia também pode ser assim
               </span>
               <h2 className="wd-close-title wd-serif wd-reveal">
                 Obrigado por <em>assistir</em>
               </h2>
               <p className="wd-close-sub wd-reveal">
-                Se você sentiu o que queremos transmitir, é sinal de que
-                podemos criar algo lindo juntos. Vamos conversar sobre o seu
+                Se algo aqui tocou você, será um prazer conversar sobre o seu
                 casamento.
               </p>
               <div className="wd-cta-row wd-reveal">
@@ -730,10 +728,10 @@ export default function WeddingDeck() {
               onClick={() => go(0)}
               aria-label="Voltar ao início"
             >
-              Elevate
+              Início
             </button>
             <span className="wd-counter">
-              <b>{pad(index + 1)}</b> — {pad(TOTAL)}
+              <b>{pad(index + 1)}</b> de {pad(TOTAL)}
             </span>
           </header>
 
@@ -785,7 +783,7 @@ export default function WeddingDeck() {
               Um convite à <em>luz</em>
             </h1>
             <p className="wd-intro-sub">
-              Uma apresentação dos nossos filmes de casamento
+              Um pouco do nosso olhar sobre o casamento
               <ArrowRight
                 size={14}
                 strokeWidth={1.4}

@@ -18,9 +18,9 @@ const fontSans = Jost({
 });
 
 export const metadata: Metadata = {
-  title: "Casamentos | Elevate",
+  title: "Casamentos",
   description:
-    "Uma seleção delicada de filmes de casamento produzidos pela Elevate — cada história filmada com luz, sensibilidade e cuidado.",
+    "Filmes de casamento feitos com luz, calma e cuidado. Uma seleção delicada do nosso olhar.",
 };
 
 export const viewport: Viewport = {
