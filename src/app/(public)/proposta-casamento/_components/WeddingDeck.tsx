@@ -679,6 +679,14 @@ export default function WeddingDeck() {
           {/* 5 · ENCERRAMENTO */}
           <section className="wd-slide" aria-label="Encerramento">
             <div className="wd-close">
+              <img
+                className="wd-close-logo wd-reveal"
+                src="/proposta-casamento/elevate-mark.svg"
+                alt="Elevate"
+                width={96}
+                height={106}
+                decoding="async"
+              />
               <span className="wd-kicker wd-kicker-gold wd-reveal">
                 Seu dia também pode ser assim
               </span>
