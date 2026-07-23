@@ -55,12 +55,12 @@ interface Wedding {
 
 /** Posições do "grid orgânico" ao redor do vídeo (reutilizado nas 3 dobras). */
 const GALLERY_LAYOUT: Omit<GalleryFrame, "src">[] = [
-  { top: "5%", left: "2%", w: "clamp(120px, 13vw, 215px)", r: "-5deg", ar: "3 / 4", depth: 0.55, keepMobile: true },
-  { top: "11%", right: "3%", w: "clamp(110px, 11vw, 185px)", r: "6deg", ar: "4 / 5", depth: 0.75, keepMobile: true },
-  { bottom: "7%", left: "5%", w: "clamp(130px, 13vw, 205px)", r: "4deg", ar: "5 / 4", depth: 0.5 },
-  { bottom: "9%", right: "4%", w: "clamp(120px, 12vw, 195px)", r: "-6deg", ar: "3 / 4", depth: 0.85 },
-  { top: "40%", left: "-1%", w: "clamp(90px, 8vw, 155px)", r: "3deg", ar: "1 / 1", depth: 1.0 },
-  { top: "46%", right: "-1%", w: "clamp(90px, 8vw, 155px)", r: "-4deg", ar: "1 / 1", depth: 1.1 },
+  { top: "5%", left: "2%", w: "clamp(120px, 13vw, 215px)", r: "-5deg", ar: "3 / 4", depth: 0.35, keepMobile: true },
+  { top: "11%", right: "3%", w: "clamp(110px, 11vw, 185px)", r: "6deg", ar: "4 / 5", depth: 0.45, keepMobile: true },
+  { bottom: "7%", left: "5%", w: "clamp(130px, 13vw, 205px)", r: "4deg", ar: "5 / 4", depth: 0.3 },
+  { bottom: "9%", right: "4%", w: "clamp(120px, 12vw, 195px)", r: "-6deg", ar: "3 / 4", depth: 0.5 },
+  { top: "40%", left: "-1%", w: "clamp(90px, 8vw, 155px)", r: "3deg", ar: "1 / 1", depth: 0.6 },
+  { top: "46%", right: "-1%", w: "clamp(90px, 8vw, 155px)", r: "-4deg", ar: "1 / 1", depth: 0.65 },
 ];
 
 const makeGallery = (): GalleryFrame[] =>
@@ -364,16 +364,16 @@ export default function WeddingDeck() {
     const setters = frames.map((el) => ({
       el,
       depth: parseFloat(el.dataset.depth || "1"),
-      xTo: gsap.quickTo(el, "x", { duration: 2.2, ease: "power2.out" }),
-      yTo: gsap.quickTo(el, "y", { duration: 2.2, ease: "power2.out" }),
+      xTo: gsap.quickTo(el, "x", { duration: 3.2, ease: "sine.out" }),
+      yTo: gsap.quickTo(el, "y", { duration: 3.2, ease: "sine.out" }),
     }));
 
     const onMove = (e: PointerEvent) => {
       const nx = (e.clientX / window.innerWidth) * 2 - 1;
       const ny = (e.clientY / window.innerHeight) * 2 - 1;
       setters.forEach((s) => {
-        s.xTo(nx * 10 * s.depth);
-        s.yTo(ny * 10 * s.depth);
+        s.xTo(nx * 4 * s.depth);
+        s.yTo(ny * 4 * s.depth);
       });
     };
 
