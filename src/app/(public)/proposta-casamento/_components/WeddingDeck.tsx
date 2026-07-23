@@ -16,8 +16,11 @@ import {
   MessageCircle,
   Play,
   RotateCcw,
+  X,
 } from "lucide-react";
-import { ELEVATE_WHATSAPP_URL } from "@/lib/data/contact-links";
+import { createPortal } from "react-dom";
+
+const WEDDING_WHATSAPP_URL = "https://wa.me/5549988267867";
 
 /* ──────────────────────────────────────────────────────────────────────────
    DADOS — preencha `videoSrc` e `poster` depois. Deixados vazios de
@@ -307,7 +310,85 @@ function WeddingSlide({ w, i }: { w: Wedding; i: number }) {
 
 /* ──────────────────────────── Dobra de galeria ──────────────────────────── */
 
+function GalleryLightbox({
+  index,
+  onClose,
+  onNavigate,
+}: {
+  index: number | null;
+  onClose: () => void;
+  onNavigate: (i: number) => void;
+}) {
+  const [mounted, setMounted] = useState(false);
+  const open = index !== null && GALLERY_IMAGES[index] != null;
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowLeft" && index !== null && index > 0) onNavigate(index - 1);
+      else if (e.key === "ArrowRight" && index !== null && index < GALLERY_IMAGES.length - 1) {
+        onNavigate(index + 1);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, index, onClose, onNavigate]);
+
+  if (!mounted || !open || index === null) return null;
+
+  const src = GALLERY_IMAGES[index];
+
+  return createPortal(
+    <div className="wd-lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+      <button type="button" className="wd-lightbox-backdrop" aria-label="Fechar" onClick={onClose} />
+      <button type="button" className="wd-lightbox-close" aria-label="Fechar" onClick={onClose}>
+        <X size={18} strokeWidth={1.5} />
+      </button>
+      <span className="wd-lightbox-count">
+        {index + 1} / {GALLERY_IMAGES.length}
+      </span>
+      {index > 0 && (
+        <button
+          type="button"
+          className="wd-lightbox-nav wd-lightbox-prev"
+          aria-label="Imagem anterior"
+          onClick={() => onNavigate(index - 1)}
+        >
+          <ChevronLeft size={22} strokeWidth={1.4} />
+        </button>
+      )}
+      {index < GALLERY_IMAGES.length - 1 && (
+        <button
+          type="button"
+          className="wd-lightbox-nav wd-lightbox-next"
+          aria-label="Próxima imagem"
+          onClick={() => onNavigate(index + 1)}
+        >
+          <ChevronRight size={22} strokeWidth={1.4} />
+        </button>
+      )}
+      <figure className="wd-lightbox-figure">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="wd-lightbox-img" src={src} alt="" />
+      </figure>
+    </div>,
+    document.body
+  );
+}
+
 function GallerySlide() {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
   return (
     <section className="wd-slide wd-gallery-slide" aria-label="Galeria">
       <div className="wd-gallery-wrap">
@@ -326,9 +407,12 @@ function GallerySlide() {
           <div className="wd-gallery-grid">
             {GALLERY_IMAGES.map((src, i) => (
               <figure className="wd-gallery-item" key={src}>
-                <div
+                <button
+                  type="button"
                   className="wd-gallery-card"
                   style={{ ["--t" as string]: `${tiltFor(i)}deg` }}
+                  onClick={() => setLightboxIndex(i)}
+                  aria-label={`Ampliar foto ${i + 1}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -338,12 +422,18 @@ function GallerySlide() {
                     loading="lazy"
                     decoding="async"
                   />
-                </div>
+                </button>
               </figure>
             ))}
           </div>
         </div>
       </div>
+
+      <GalleryLightbox
+        index={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
     </section>
   );
 }
@@ -562,6 +652,7 @@ export default function WeddingDeck() {
   useEffect(() => {
     if (!introDone) return;
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector(".wd-lightbox")) return;
       if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); next(); }
       else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
       else if (e.key === "Home") { e.preventDefault(); go(0); }
@@ -576,6 +667,7 @@ export default function WeddingDeck() {
     if (!introDone) return;
     let lock = false;
     const onWheel = (e: WheelEvent) => {
+      if (document.querySelector(".wd-lightbox")) return;
       const horizontalDominant = Math.abs(e.deltaX) > Math.abs(e.deltaY);
       const scrollEl = (e.target as HTMLElement | null)?.closest<HTMLElement>(
         ".wd-gallery-scroll"
@@ -607,7 +699,7 @@ export default function WeddingDeck() {
     let sx = 0, sy = 0, touching = false;
     const start = (e: TouchEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target?.closest("iframe, video, a, button, .wd-video-card")) {
+      if (target?.closest("iframe, video, a, button, .wd-video-card, .wd-lightbox, .wd-gallery-card")) {
         touching = false;
         return;
       }
@@ -692,7 +784,7 @@ export default function WeddingDeck() {
               <div className="wd-cta-row wd-reveal">
                 <a
                   className="wd-btn"
-                  href={ELEVATE_WHATSAPP_URL}
+                  href={WEDDING_WHATSAPP_URL}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -707,6 +799,22 @@ export default function WeddingDeck() {
                   <RotateCcw size={15} strokeWidth={1.6} />
                   Rever apresentação
                 </button>
+              </div>
+
+              <div className="wd-close-brands wd-reveal" aria-label="Empresas da proposta">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="wd-close-brand"
+                  src="https://res.cloudinary.com/dn454izoh/image/upload/v1784842690/logo-velozo_oauhxf.png"
+                  alt="Velozo"
+                />
+                <span className="wd-close-brands-sep" aria-hidden />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="wd-close-brand wd-close-brand-dark"
+                  src="https://res.cloudinary.com/dn454izoh/image/upload/v1780591064/copy_of_img_0854_zii4ia.png"
+                  alt=""
+                />
               </div>
             </div>
           </section>

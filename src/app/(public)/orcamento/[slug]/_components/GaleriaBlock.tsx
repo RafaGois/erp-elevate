@@ -4,9 +4,10 @@ import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import type { GaleriaBlockData } from "@/types/budget-content";
 import EditableField from "./EditableField";
+import ImageLightbox from "./ImageLightbox";
 
 interface Props {
   data: GaleriaBlockData;
@@ -18,6 +19,7 @@ export default function GaleriaBlock({ data, isAdmin = false, onChange }: Props)
   const container = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   function set<K extends keyof GaleriaBlockData>(key: K, value: GaleriaBlockData[K]) {
     onChange?.({ ...data, [key]: value });
@@ -78,7 +80,17 @@ export default function GaleriaBlock({ data, isAdmin = false, onChange }: Props)
         {imagens.length > 0 && (
           <div ref={gridRef} className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
             {imagens.map((img, i) => (
-              <div key={i} className="gallery-item break-inside-avoid group relative overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm">
+              <button
+                key={i}
+                type="button"
+                className="gallery-item break-inside-avoid group relative w-full cursor-zoom-in overflow-hidden rounded-xl border border-black/10 bg-white text-left shadow-sm"
+                onClick={() => setLightboxIndex(i)}
+                aria-label={
+                  img.legenda
+                    ? `Ampliar imagem: ${img.legenda}`
+                    : `Ampliar imagem ${i + 1}`
+                }
+              >
                 <div className="relative aspect-[4/3]">
                   <Image
                     src={img.url}
@@ -94,11 +106,18 @@ export default function GaleriaBlock({ data, isAdmin = false, onChange }: Props)
                     {img.legenda}
                   </p>
                 )}
-              </div>
+              </button>
             ))}
           </div>
         )}
       </div>
+
+      <ImageLightbox
+        images={imagens}
+        index={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
     </section>
   );
 }
