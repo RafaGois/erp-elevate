@@ -1,10 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap");
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 /* @import "tw-animate-css"; */
 
-/* Não escaneie a pasta de referências de design (HTML estático com JS minificado
-   gera utilitários inválidos e quebra a compilação do CSS). */
+/* Scan só em src/. Sem source(), o Tailwind sobe até o package.json da home
+   e indexa o disco inteiro (RAM). A pasta de referências de design também
+   não pode entrar: HTML estático com JS minificado gera utilitários inválidos. */
 @source not "../../public/references";
 
 @font-face {
