@@ -1,34 +1,11 @@
 "use client";
 
 import type { BudgetBlock } from "@/types/budget-content";
-
-const SECTION_LABELS: Partial<Record<BudgetBlock["type"], string>> = {
-  sobre_empresa: "Sobre",
-  projeto: "Projeto",
-  servicos: "Serviços",
-  incluso: "Incluso",
-  timeline: "Cronograma",
-  depoimentos: "Depoimentos",
-  equipe: "Equipe",
-  preco: "Investimento",
-  galeria: "Galeria",
-  portfolio: "Portfólio",
-  cta: "Contato",
-};
-
-const SECTION_IDS: Partial<Record<BudgetBlock["type"], string>> = {
-  sobre_empresa: "sobre",
-  projeto: "projeto",
-  servicos: "servicos",
-  incluso: "incluso",
-  timeline: "cronograma",
-  depoimentos: "depoimentos",
-  equipe: "equipe",
-  preco: "preco",
-  galeria: "galeria",
-  portfolio: "portfolio",
-  cta: "contato",
-};
+import {
+  BLOCK_LABELS,
+  BLOCK_SECTION_IDS,
+  isBlockHidden,
+} from "../_lib/block-meta";
 
 interface Props {
   blocks: BudgetBlock[];
@@ -38,9 +15,10 @@ export default function ProposalNav({ blocks }: Props) {
   const heroIndex = blocks.findIndex((b) => b.type === "hero");
   const navItems = blocks
     .slice(heroIndex + 1)
+    .filter((block) => !isBlockHidden(block))
     .map((block) => ({
-      id: SECTION_IDS[block.type],
-      label: SECTION_LABELS[block.type],
+      id: BLOCK_SECTION_IDS[block.type],
+      label: BLOCK_LABELS[block.type],
     }))
     .filter((item): item is { id: string; label: string } => !!item.id && !!item.label);
 

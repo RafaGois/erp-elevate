@@ -218,7 +218,17 @@ export interface InclusoBlockData {
 }
 
 // ─── Union de todos os blocks ─────────────────────────────────────────────────
-export type BudgetBlock =
+/**
+ * Flags de exibição válidas para qualquer dobra.
+ * Ausência de `oculto` significa dobra visível — orçamentos salvos antes desta
+ * flag continuam aparecendo por completo.
+ */
+export interface BlockDisplay {
+  /** Quando true, a dobra não é renderizada para quem recebe a proposta. */
+  oculto?: boolean;
+}
+
+export type BudgetBlock = (
   | { type: "hero"; data: HeroBlockData }
   | { type: "sobre_empresa"; data: SobreEmpresaBlockData }
   | { type: "projeto"; data: ProjetoBlockData }
@@ -232,7 +242,9 @@ export type BudgetBlock =
   | { type: "cta"; data: CtaBlockData }
   | { type: "texto"; data: TextoBlockData }
   | { type: "customizacao"; data: CustomizacaoBlockData }
-  | { type: "incluso"; data: InclusoBlockData };
+  | { type: "incluso"; data: InclusoBlockData }
+) &
+  BlockDisplay;
 
 export interface BudgetContent {
   blocks: BudgetBlock[];

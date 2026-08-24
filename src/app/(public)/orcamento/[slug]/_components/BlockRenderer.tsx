@@ -1,7 +1,14 @@
 "use client";
 
 import { Fragment } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { BudgetBlock } from "@/types/budget-content";
+import {
+  BLOCK_LABELS,
+  BLOCK_SECTION_IDS,
+  canHideBlock,
+  isBlockHidden,
+} from "../_lib/block-meta";
 import HeroBlock from "./HeroBlock";
 import SobreEmpresaBlock from "./SobreEmpresaBlock";
 import ProjetoBlock from "./ProjetoBlock";
@@ -15,30 +22,16 @@ import EquipeBlock from "./EquipeBlock";
 import CtaBlock from "./CtaBlock";
 import TextoBlock from "./TextoBlock";
 import MarqueeStrip from "./MarqueeStrip";
-import ProposalNav from "./ProposalNav";
 import CustomizacaoBlock from "./CustomizacaoBlock";
 import InclusoBlock from "./InclusoBlock";
-
-const BLOCK_IDS: Partial<Record<BudgetBlock["type"], string>> = {
-  sobre_empresa: "sobre",
-  projeto: "projeto",
-  servicos: "servicos",
-  customizacao: "customizacao",
-  incluso: "incluso",
-  timeline: "cronograma",
-  depoimentos: "depoimentos",
-  equipe: "equipe",
-  preco: "preco",
-  galeria: "galeria",
-  portfolio: "portfolio",
-  cta: "contato",
-};
 
 interface BlockRendererProps {
   blocks: BudgetBlock[];
   isAdmin?: boolean;
   onBlockChange?: (index: number, newData: BudgetBlock["data"]) => void;
   onBlockSave?: (index: number, newData: BudgetBlock["data"]) => void;
+  onBlockHide?: (index: number) => void;
+  onBlockShow?: (index: number) => void;
 }
 
 export default function BlockRenderer({
@@ -46,6 +39,8 @@ export default function BlockRenderer({
   isAdmin = false,
   onBlockChange,
   onBlockSave,
+  onBlockHide,
+  onBlockShow,
 }: BlockRendererProps) {
   function change(i: number) {
     return (newData: BudgetBlock["data"]) => onBlockChange?.(i, newData);
@@ -55,16 +50,45 @@ export default function BlockRenderer({
     return (newData: BudgetBlock["data"]) => onBlockSave?.(i, newData);
   }
 
+  /* Dobras ocultas saem da proposta do cliente. Em modo edição elas viram um
+     marcador enxuto, para o admin ver o que ficou de fora e onde. */
+  const entries = blocks
+    .map((block, index) => ({ block, index }))
+    .filter(({ block }) => isAdmin || !isBlockHidden(block));
+
   /* Marquee após hero — storytelling light */
-  function insertMarqueeAfterHero(i: number): boolean {
-    return i > 0 && blocks[i - 1].type === "hero";
+  function insertMarqueeAfterHero(position: number): boolean {
+    return position > 0 && entries[position - 1].block.type === "hero";
   }
 
   return (
     <>
-      {blocks.map((block, i) => {
-        const marquee = insertMarqueeAfterHero(i);
-        const sectionId = BLOCK_IDS[block.type];
+      {entries.map(({ block, index: i }, position) => {
+        const marquee = insertMarqueeAfterHero(position);
+        const sectionId = BLOCK_SECTION_IDS[block.type];
+
+        if (isBlockHidden(block)) {
+          return (
+            <Fragment key={i}>
+              {marquee && <MarqueeStrip dark={false} />}
+              <div className="border-y border-dashed border-black/15 bg-[#f7f7f1]">
+                <div className="mx-auto flex w-full max-w-[140rem] flex-wrap items-center justify-between gap-3 px-[clamp(1.5rem,4vw,5rem)] py-5">
+                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.15em] text-[#7D6B58]">
+                    Dobra oculta · {BLOCK_LABELS[block.type]}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onBlockShow?.(i)}
+                    className="flex cursor-pointer items-center gap-2 border border-black/20 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.15em] text-black transition-colors hover:bg-black hover:text-white"
+                  >
+                    <Eye size={12} />
+                    Reexibir
+                  </button>
+                </div>
+              </div>
+            </Fragment>
+          );
+        }
 
         const rendered = (() => {
           switch (block.type) {
@@ -156,13 +180,27 @@ export default function BlockRenderer({
           }
         })();
 
-        const wrapped = sectionId ? (
-          <div key={i} id={sectionId}>
-            {rendered}
-          </div>
-        ) : (
-          rendered
+        const hideControl = isAdmin && canHideBlock(block) && (
+          <button
+            type="button"
+            onClick={() => onBlockHide?.(i)}
+            className="absolute right-[clamp(1rem,3vw,2rem)] top-4 z-30 flex cursor-pointer items-center gap-2 border border-black/20 bg-white/90 px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.15em] text-black backdrop-blur-sm transition-colors hover:bg-black hover:text-white"
+            title={`Ocultar dobra ${BLOCK_LABELS[block.type]}`}
+          >
+            <EyeOff size={12} />
+            Ocultar
+          </button>
         );
+
+        const wrapped =
+          sectionId || hideControl ? (
+            <div key={i} id={sectionId} className={hideControl ? "relative" : undefined}>
+              {hideControl}
+              {rendered}
+            </div>
+          ) : (
+            rendered
+          );
 
         return (
           <Fragment key={i}>
